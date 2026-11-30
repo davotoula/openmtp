@@ -355,10 +355,10 @@
   dependencies:
     "@babel/helper-plugin-utils" "^7.29.7"
 
-"@babel/plugin-proposal-export-default-from@^7.29.7":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-proposal-export-default-from/-/plugin-proposal-export-default-from-7.29.7.tgz#73bd63e538a050def0f5341c42439630b4923da9"
-  integrity sha512-p+G5BNXDcy3bOXplhY4HybQ1GxH3i2Tppmdm/3epyRu2VgJJZuUlZ61MqRTg582Q7ZLBdP7fePYvsumSEkMxcQ==
+"@babel/plugin-proposal-export-default-from@^7.29.15":
+  version "7.29.15"
+  resolved "https://registry.yarnpkg.com/@babel/plugin-proposal-export-default-from/-/plugin-proposal-export-default-from-7.29.15.tgz#a5022708646002577ee26e6fc27832bc3be0a495"
+  integrity sha512-G9TJJ6ZTxhCGuFlYXB2W8ljMXhkaR2nZEV1DVetC0LgwaibQSVBHq2gD4ldxsfT4/vSzy/V2ARtCmGz1NUlSZg==
   dependencies:
     "@babel/helper-plugin-utils" "^7.29.7"
 
@@ -4821,10 +4821,10 @@ electron-updater@^6.8.11:
     semver "~7.7.3"
     tiny-typed-emitter "^2.1.0"
 
-electron@^45.4.1:
-  version "45.4.1"
-  resolved "https://registry.yarnpkg.com/electron/-/electron-45.4.1.tgz#88f4dd2a9856cccb344e2100da1f92a308fee2a0"
-  integrity sha512-DjsJ/eQhovkjf1vYFFyh5GB8NMx+L5bdYaonvGOlWselg3DQ0fwIF0N/+2hrPsoS4whmmNswh21ym/8dgt1y5Q==
+electron@^45.5.0:
+  version "45.5.0"
+  resolved "https://registry.yarnpkg.com/electron/-/electron-45.5.0.tgz#889e2e645c3447f4b37306ad2036e6ae64ec8010"
+  integrity sha512-rBQ0Czu1Qrtrs6Fygq7Qtfcgkhpt79SylMkaFb1AhtXItdxh0Wq3ERQoPfBYECYf+FxptAiXKCZ7p+H/39CWIA==
   dependencies:
     "@electron-internal/extract-zip" "^1.0.1"
     "@electron/get" "^5.0.0"
