@@ -18,3 +18,5 @@ require (
 ///##### Use a local package
 // replace github.com/ganeshrvel/go-mtpfs vxxxxxx-xxxxxxxxxx
 // with ../go-mtpfs
+
+replace github.com/ganeshrvel/go-mtpfs => github.com/jameshilliard/go-mtpfs v1.0.4-0.20261012112153-19ba0d9e46ad
