@@ -32,6 +32,11 @@
 #   gh api -X PUT /repos/davotoula/openmtp/automated-security-fixes
 #
 # Both schedules are the same morning so the week's PRs arrive together.
+#
+# Security updates follow neither schedule nor open-pull-requests-limit: they
+# arrive whenever an alert lands, under GitHub's own fixed limit of 10 open
+# security PRs. How they are BUNDLED is configured here, though: see the
+# security group under the npm entry below.
 
 version: 2
 
@@ -42,16 +47,28 @@ updates:
   #
   # Majors are ignored for version updates, across the board. Almost every
   # dependency here is a major behind (React 17, MUI v4, ESLint 8,
-  # Prettier 2, webpack-dev-server 3, ...) and in this codebase none
-  # of those is a bump: each is a migration with its own branch and its own
-  # manual test pass. Left unignored they would queue for months, five at a
-  # time, and never merge. Ignore rules only ever add, so a narrower entry
-  # cannot let one package back through: to take a major, upgrade it by hand
-  # (`yarn outdated` is the list), or replace the wildcard below with named
-  # entries for the packages that must stay put. Note the ignore also applies
-  # to Dependabot SECURITY updates: a fix that needs a major bump of a direct
-  # dependency will not be proposed, but the alert still shows in the Security
-  # tab.
+  # Prettier 2, ...) and in this codebase none of those is a bump: each is a
+  # migration with its own branch and its own manual test pass. Left
+  # unignored they would queue for months, five at a time, and never merge.
+  # Ignore rules only ever add, so a narrower entry cannot let one package
+  # back through: to take a major, upgrade it by hand (`yarn outdated` is the
+  # list), or replace the wildcard below with named entries for the packages
+  # that must stay put.
+  #
+  # The ignore does NOT stop Dependabot SECURITY updates from proposing a
+  # major. Observed 2026-11-30: with this exact rule in place, security
+  # updates opened webpack-dev-server 3 -> 5 (#33), uuid 10 -> 14 (#39) and
+  # zx 5 -> 8 (#44), each jumping to the latest major rather than the first
+  # patched version.
+  #
+  # Security updates are grouped too, minor and patch only, into one PR per
+  # run instead of one per alert: on 2026-11-30 a backlog of 100+ alerts
+  # arrived as ~15 separate PRs within hours, each starting the macOS CI job
+  # alongside dozens of Dependabot update jobs, and GitHub then disabled
+  # Actions for the repository (the burst being the likely trigger). Security
+  # majors stay outside the group and still arrive one PR each: they are
+  # migrations (see #50 for #33) and one of them inside the group would hold
+  # every easy fix hostage.
   #
   # The git dependency prettier-stylelint (a ganeshrvel fork) and the npm
   # alias react-dom -> @hot-loader/react-dom are outside what Dependabot can
@@ -69,6 +86,10 @@ updates:
     groups:
       npm-minor-and-patch:
         applies-to: version-updates
+        update-types: ["minor", "patch"]
+      npm-security-minor-and-patch:
+        applies-to: security-updates
+        patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
       - dependency-name: "*"
