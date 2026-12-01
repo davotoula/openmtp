@@ -147,10 +147,6 @@ security add-generic-password -a "<apple-developer-account-username>" -w <app-sp
 npm install -g @sentry/wizard
 sentry-wizard --integration electron
 
-# Upload Debug Information
-# Every time the electron.js version is upgraded, run:
-node sentry-symbols.js
-
 sentry-cli login
 ```
 

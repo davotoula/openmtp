@@ -70,9 +70,8 @@ updates:
   # migrations (see #50 for #33) and one of them inside the group would hold
   # every easy fix hostage.
   #
-  # The git dependency prettier-stylelint (a ganeshrvel fork) and the npm
-  # alias react-dom -> @hot-loader/react-dom are outside what Dependabot can
-  # bump; expect them to be skipped.
+  # The npm alias react-dom -> @hot-loader/react-dom is outside what
+  # Dependabot can bump; expect it to be skipped.
   - package-ecosystem: npm
     directory: "/"
     schedule:
