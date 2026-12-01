@@ -36,6 +36,43 @@ export class Kalam {
 
     // Cache resolved native function symbols (avoid re-resolving per call)
     this._cachedFns = {};
+
+    this._startMainRunLoopPump();
+  }
+
+  /**
+   * t99 spike: go-mtpfs's ImageCaptureCore transport dispatches to the GCD
+   * main queue, which Electron's renderer never drains. Pump it from the JS
+   * thread. Renderer only: the main process already runs a CFRunLoop, and
+   * re-entering it there could run Chromium's own sources.
+   * KALAM_SPIKE_PUMP=0 (launch environment) disables it to show the hang.
+   */
+  _startMainRunLoopPump() {
+    if (process.type !== 'renderer' || process.env.KALAM_SPIKE_PUMP === '0') {
+      log.info(
+        `kalam main run loop pump: off (process.type=${process.type})`,
+        'Kalam',
+        true,
+        true
+      );
+
+      return;
+    }
+
+    try {
+      const pump = this.lib.func('int PumpMainRunLoop()');
+      const interval = Number(process.env.KALAM_SPIKE_PUMP_MS ?? 1);
+
+      this._pumpTimer = setInterval(() => pump(), interval);
+      log.info(
+        `kalam main run loop pump: on, every ${interval} ms`,
+        'Kalam',
+        true,
+        true
+      );
+    } catch (e) {
+      log.error(e, 'Kalam._startMainRunLoopPump');
+    }
   }
 
   _getFunc(name) {
