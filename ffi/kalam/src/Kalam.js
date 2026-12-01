@@ -36,8 +36,6 @@ export class Kalam {
 
     // Cache resolved native function symbols (avoid re-resolving per call)
     this._cachedFns = {};
-
-    this._startMainRunLoopPump();
   }
 
   /**
@@ -46,8 +44,16 @@ export class Kalam {
    * thread. Renderer only: the main process already runs a CFRunLoop, and
    * re-entering it there could run Chromium's own sources.
    * KALAM_SPIKE_PUMP=0 (launch environment) disables it to show the hang.
+   * Started from initialize(), not the constructor: the main process builds
+   * a Kalam while app/utils/log.js is still mid-import (log is undefined).
    */
   _startMainRunLoopPump() {
+    if (this._pumpStarted) {
+      return;
+    }
+
+    this._pumpStarted = true;
+
     if (process.type !== 'renderer' || process.env.KALAM_SPIKE_PUMP === '0') {
       log.info(
         `kalam main run loop pump: off (process.type=${process.type})`,
@@ -106,6 +112,8 @@ export class Kalam {
    * @constructor
    */
   async initialize() {
+    this._startMainRunLoopPump();
+
     return new Promise((resolve) => {
       try {
         const onDonePtr = this.callbackDictionary.onCbResult;
