@@ -16,7 +16,6 @@ import { PATHS } from '../app/constants/paths';
 import { PORT } from '../config/env';
 import CheckNodeEnv from '../internals/scripts/CheckNodeEnv';
 
-const publicPath = `http://localhost:${PORT}/dist`;
 const dll = path.resolve(PATHS.root, 'dll');
 const manifest = path.resolve(dll, 'renderer.json');
 const requiredByDLLConfig = module.parent.filename.includes(
@@ -49,8 +48,8 @@ export default merge(baseConfig, {
     'core-js',
     'regenerator-runtime/runtime',
     ...(process.env.PLAIN_HMR ? [] : ['react-hot-loader/patch']),
-    `webpack-dev-server/client?http://localhost:${PORT}/`,
-    'webpack/hot/only-dev-server',
+    // webpack-dev-server injects its client and the HMR runtime itself
+    // (electron-renderer is a web target); see devServer.client and hot.
     path.join(PATHS.app, 'index.js'),
   ],
 
@@ -177,9 +176,7 @@ export default merge(baseConfig, {
           sourceType: 'var',
         }),
 
-    new webpack.HotModuleReplacementPlugin({
-      multiStep: false,
-    }),
+    // HotModuleReplacementPlugin is added by webpack-dev-server (devServer.hot)
 
     new webpack.NoEmitOnErrorsPlugin(),
 
@@ -209,27 +206,46 @@ export default merge(baseConfig, {
     __filename: false,
   },
 
+  stats: 'errors-only',
+
+  // webpack-dev-server only logs warnings and errors (v3's noInfo)
+  infrastructureLogging: {
+    level: 'warn',
+  },
+
+  watchOptions: {
+    aggregateTimeout: 300,
+    ignored: /node_modules/,
+    poll: 100,
+  },
+
   devServer: {
     port: PORT,
-    publicPath,
     compress: true,
-    noInfo: true,
-    stats: 'errors-only',
-    inline: true,
-    lazy: false,
-    hot: true,
+    // 'only': apply hot updates, never fall back to a full page reload
+    // (v3's webpack/hot/only-dev-server entry)
+    hot: 'only',
     headers: { 'Access-Control-Allow-Origin': '*' },
-    contentBase: path.join(PATHS.dist),
-    watchOptions: {
-      aggregateTimeout: 300,
-      ignored: /node_modules/,
-      poll: 100,
+    devMiddleware: {
+      publicPath: '/dist/',
+    },
+    static: {
+      directory: PATHS.dist,
+      watch: false,
+    },
+    client: {
+      // app.html is a file:// page; point the client at this server
+      webSocketURL: `ws://localhost:${PORT}/ws`,
+      overlay: false,
+      // otherwise inherits infrastructureLogging.level and hides the
+      // [webpack-dev-server]/[HMR] info lines in the window console
+      logging: 'info',
     },
     historyApiFallback: {
       verbose: true,
       disableDotRule: false,
     },
-    before() {
+    onListening() {
       if (process.env.START_HOT) {
         console.info('Starting Main Process...');
         spawn('npm', ['run', 'start-main-dev'], {
