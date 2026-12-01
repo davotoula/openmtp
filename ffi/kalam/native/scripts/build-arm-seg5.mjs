@@ -270,6 +270,7 @@ for await (const [, bottle] of Object.entries(libusbBrewBottles)) {
   console.info(`building kalam (seg5)...\n`);
   await $`(
   cd ${KALAM_NATIVE_DIR} && CGO_ENABLED=1 \
+        MACOSX_DEPLOYMENT_TARGET=26.0 \
         PKG_CONFIG_PATH=${bottlePath.pkgconfigBaseDir} \
         CGO_CFLAGS='-Wno-deprecated-declarations' \
         GOARCH=${bottle.arch} GOOS=${bottle.os} \
@@ -282,6 +283,7 @@ for await (const [, bottle] of Object.entries(libusbBrewBottles)) {
   console.info(`building kalam_debug_report (seg5)...\n`);
   await $`(
   cd ${KALAM_NATIVE_DIR} && CGO_ENABLED=1 \
+        MACOSX_DEPLOYMENT_TARGET=26.0 \
         PKG_CONFIG_PATH=${bottlePath.pkgconfigBaseDir} \
         CGO_CFLAGS='-Wno-deprecated-declarations' \
         GOARCH=${bottle.arch} GOOS=${bottle.os} \
