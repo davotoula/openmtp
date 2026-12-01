@@ -1,0 +1,15 @@
+<html>
+  <body>
+    <script>
+      const tag = location.hash.slice(1) || 'hidden';
+      const pump = tag === 'pump';
+      require(require('path').join(__dirname, 'common.js'))(
+        `renderer(${tag})`,
+        pump
+      ).then(
+        (r) => require('electron').ipcRenderer.send('r', r),
+        (e) => require('electron').ipcRenderer.send('r', { err: String(e) })
+      );
+    </script>
+  </body>
+</html>
