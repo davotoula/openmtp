@@ -30,6 +30,7 @@ import { IpcEvents } from './services/ipc-events/IpcEventType';
 import IpcEventService from './services/ipc-events/IpcEventHandler';
 import { fileExistsSync } from './helpers/fileOps';
 import { registerNavigationGuard } from './helpers/navigationGuard';
+import { registerRendererRecovery } from './helpers/rendererRecovery';
 
 const remote = getRemoteWindow();
 
@@ -143,6 +144,7 @@ async function createWindow() {
     });
 
     remote.enable(mainWindow.webContents);
+    registerRendererRecovery(mainWindow);
 
     mainWindow?.loadURL(`${PATHS.loadUrlPath}`);
 
