@@ -3,7 +3,7 @@
 Pixel 1 (sailfish), Android 10, on macOS 27.2.1 (arm64), Electron 45.5.0, go1.27.4. Spike kernel
 built from this branch at 49cbef6 (`kalam-seg5.dylib` sha1 `09d25d18…`). The analysis is in the
 round 4 report on bead openmtp-t99. Serial numbers are redacted. Absolute paths point at the
-session's `$TMPDIR/t99-sitting`, which is gone.
+session's `$TMPDIR/t99-sitting`, which does not survive a reboot.
 
 | File                                            | What it is                                                                                                                           |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
