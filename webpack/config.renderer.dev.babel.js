@@ -48,8 +48,8 @@ export default merge(baseConfig, {
     'core-js',
     'regenerator-runtime/runtime',
     ...(process.env.PLAIN_HMR ? [] : ['react-hot-loader/patch']),
-    // webpack-dev-server injects its client and the HMR runtime itself
-    // (electron-renderer is a web target); see devServer.client and hot.
+    // the dev server injects its client and the HMR runtime itself
+    // (electron-renderer is a web platform); see devServer.client and hot.
     path.join(PATHS.app, 'index.js'),
   ],
 
@@ -176,7 +176,7 @@ export default merge(baseConfig, {
           sourceType: 'var',
         }),
 
-    // HotModuleReplacementPlugin is added by webpack-dev-server (devServer.hot)
+    // HotModuleReplacementPlugin is added by the dev server (devServer.hot)
 
     new webpack.NoEmitOnErrorsPlugin(),
 
@@ -223,7 +223,6 @@ export default merge(baseConfig, {
     port: PORT,
     compress: true,
     // 'only': apply hot updates, never fall back to a full page reload
-    // (v3's webpack/hot/only-dev-server entry)
     hot: 'only',
     headers: { 'Access-Control-Allow-Origin': '*' },
     devMiddleware: {
@@ -238,7 +237,8 @@ export default merge(baseConfig, {
       webSocketURL: `ws://localhost:${PORT}/ws`,
       overlay: false,
       // otherwise inherits infrastructureLogging.level and hides the
-      // [webpack-dev-server]/[HMR] info lines in the window console
+      // [webpack-dev-server] info lines (connect, rebuild, hot update) in
+      // the window console
       logging: 'info',
     },
     historyApiFallback: {
