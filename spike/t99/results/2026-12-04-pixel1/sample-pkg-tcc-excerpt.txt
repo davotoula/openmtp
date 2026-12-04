@@ -1,0 +1,32 @@
+Analysis of sampling OpenMTP-resume Helper (Renderer) (pid 11207) every 1 millisecond
+Process:         OpenMTP-resume Helper (Renderer) [11207]
+Path:            /Users/USER/*/OpenMTP-resume.app/Contents/Frameworks/OpenMTP-resume Helper (Renderer).app/Contents/MacOS/OpenMTP-resume Helper (Renderer)
+Load Address:    0x1007b4000
+Identifier:      com.davotoula.openmtp-resume.helper.Renderer
+Version:         3.3.3
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  OpenMTP-resume [11164]
+Target Type:     live task
+
+Date/Time:       2026-12-04 14:56:01.120 +0100
+Launch Time:     2026-12-04 14:55:32.812 +0100
+OS Version:      macOS 27.2.1 (26B131)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         96.9M
+Physical footprint (peak):  128.6M
+Idle exit:                  untracked
+----
+
+Call graph:
+    [... other threads omitted; full sample not kept in the repo ...]
+    2078 Thread_51895121: libuv-worker
+    + 2078 crosscall2  (in kalam-seg5.dylib) + 60  [0x109efae6c]
+    +   2078 runtime.asmcgocall.abi0  (in kalam-seg5.dylib) + 124  [0x109ea50ac]
+    +     2078 _cgo_6818f3daa17b_Cfunc_omtp_ic_open  (in kalam-seg5.dylib) + 68  [0x109fa6328]
+    +       2078 omtp_ic_open  (in kalam-seg5.dylib) + 436  [0x109fa8e70]
+    +         2078 _dispatch_semaphore_wait_slow  (in libdispatch.dylib) + 76  [0x1978feaf0]
+    +           2078 _dispatch_sema4_timedwait  (in libdispatch.dylib) + 64  [0x19793235c]
+    +             2078 semaphore_timedwait_trap  (in libsystem_kernel.dylib) + 8  [0x192937bb4]

@@ -1,0 +1,104 @@
+{
+  "up": {
+    "label": "q7-proxy",
+    "direction": "upload",
+    "transfer": {
+      "err": "",
+      "wallMs": 112444
+    },
+    "listings": [
+      {
+        "i": 0,
+        "ms": 2872,
+        "during": true,
+        "err": "",
+        "n": 14
+      },
+      {
+        "i": 1,
+        "ms": 4564,
+        "during": true,
+        "err": "",
+        "n": 1
+      },
+      {
+        "i": 2,
+        "ms": 4241,
+        "during": true,
+        "err": "",
+        "n": 14
+      },
+      {
+        "i": 3,
+        "ms": 5423,
+        "during": true,
+        "err": "",
+        "n": 1
+      },
+      {
+        "i": 4,
+        "ms": 6020,
+        "during": true,
+        "err": "",
+        "n": 14
+      },
+      {
+        "i": 5,
+        "ms": 12416,
+        "during": true,
+        "err": "",
+        "n": 1
+      }
+    ],
+    "filesAfter": ["big-1g.bin:1073741824"],
+    "sizeOk": null
+  },
+  "down": {
+    "label": "q7-proxy-dl",
+    "direction": "download",
+    "transfer": {
+      "err": "",
+      "wallMs": 531
+    },
+    "listings": [
+      {
+        "i": 0,
+        "ms": 136,
+        "during": true,
+        "err": "",
+        "n": 14
+      }
+    ],
+    "filesAfter": ["mid-40m.bin:41943040"],
+    "sizeOk": true
+  },
+  "latency": [
+    {
+      "run": 1,
+      "totalMs": 175,
+      "initMs": 24,
+      "storagesMs": 24,
+      "walkMs": 127,
+      "err": "",
+      "n": 14
+    },
+    {
+      "run": 2,
+      "totalMs": 176,
+      "initMs": 23,
+      "storagesMs": 25,
+      "walkMs": 128,
+      "err": "",
+      "n": 14
+    },
+    {
+      "run": 3,
+      "totalMs": 176,
+      "initMs": 23,
+      "storagesMs": 23,
+      "walkMs": 128,
+      "err": "",
+      "n": 14
+    }
+  ]
+}

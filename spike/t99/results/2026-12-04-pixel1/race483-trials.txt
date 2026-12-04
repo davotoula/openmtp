@@ -1,0 +1,65 @@
+openmtp-t99 round 4, option (e) evidence: openmtp#483's kill-then-Initialize sequence
+Pixel 1 (sailfish), Android 10; macOS 27.2.1; Electron 45.5.0; MASTER kernel (kalam-seg5.dylib from
+master, no ImageCaptureCore link), dev app "race483" on an isolated profile.
+
+PROVENANCE: these runs printed to the session's tool output only; no file was written at the time.
+The blocks below are copied verbatim from that tool output on 2026-12-04 (round 5), not re-run.
+Serial numbers do not appear in them.
+
+== 1. SIGTERM vs SIGKILL of the daemons, nothing else running (polled ioreg UsbExclusiveOwner) ==
+
+$ pkill -TERM -x ptpcamerad; pkill -TERM -x mscamerad-xpc; (poll every 2 s)
+14:21:18 owner=["pid 37150, ptpcamerad"] daemons=[37150 ptpcamerad 38420 mscamerad-xpc ]
+14:21:20 owner=["pid 37150, ptpcamerad"] daemons=[37150 ptpcamerad 38420 mscamerad-xpc ]
+14:21:22 owner=["pid 37150, ptpcamerad"] daemons=[37150 ptpcamerad 38420 mscamerad-xpc ]
+14:21:24 owner=["pid 37150, ptpcamerad"] daemons=[37150 ptpcamerad 38420 mscamerad-xpc ]
+14:21:26 owner=["pid 37150, ptpcamerad"] daemons=[37150 ptpcamerad 38420 mscamerad-xpc ]
+14:21:28 owner=["pid 37150, ptpcamerad"] daemons=[37150 ptpcamerad 38420 mscamerad-xpc ]
+
+$ pkill -9 -x ptpcamerad; pkill -9 -x mscamerad-xpc; (poll every 1 s)
+14:21:44 owner=[] daemons=[]
+14:21:45 owner=["pid 63548, ptpcamerad"] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+14:21:46 owner=["pid 63548, ptpcamerad"] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+14:21:47 owner=["pid 63548, ptpcamerad"] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+14:21:48 owner=["pid 63548, ptpcamerad"] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+14:21:49 owner=["pid 63548, ptpcamerad"] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+14:21:51 owner=["pid 63548, ptpcamerad"] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+14:21:52 owner=["pid 63548, ptpcamerad"] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+14:21:53 owner=["pid 63548, ptpcamerad"] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+14:21:54 owner=["pid 63548, ptpcamerad"] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+
+launchctl print gui/501/com.apple.ptpcamerad at the time: state = running, runs = 19,
+properties = supports transactions | supports pressured exit | inferred program | system service | ...
+
+== 2. Five trials of the #483 sequence, run inside the app's renderer over CDP ==
+
+Expression evaluated (harness.js shares the app's kalam dlopen handle; K = spike/t99):
+  for trial 1..5:
+    await h.call('Dispose');
+    wait (<= 10 s, 500 ms steps) until ioreg owner matches /ptpcamerad/;   // start from Apple owning
+    before = owner();
+    for attempt 1..3:
+      pkill -9 -x ptpcamerad; pkill -9 -x mscamerad-xpc;                   // execFileSync, no sleep
+      res = await h.call('Initialize');
+      if (res.out.error === '') break;
+    if ok: walk = h.walk(65537, '/')
+    record { trial, before, success, attempts, initMs: res.ms, err, ownerAfter: owner(), walk }
+
+Output:
+{'trial': 1, 'before': '"pid 63548, ptpcamerad"', 'success': True, 'attempts': 1, 'initMs': 23, 'err': '', 'ownerAfter': '"pid 65306, Electron Helper "', 'walk': '14 items'}
+{'trial': 2, 'before': '"pid 66251, ptpcamerad"', 'success': True, 'attempts': 1, 'initMs': 4, 'err': '', 'ownerAfter': '"pid 65306, Electron Helper "', 'walk': '14 items'}
+{'trial': 3, 'before': '"pid 66382, ptpcamerad"', 'success': True, 'attempts': 1, 'initMs': 5, 'err': '', 'ownerAfter': '"pid 65306, Electron Helper "', 'walk': '14 items'}
+{'trial': 4, 'before': '"pid 66519, ptpcamerad"', 'success': True, 'attempts': 1, 'initMs': 4, 'err': '', 'ownerAfter': '"pid 65306, Electron Helper "', 'walk': '14 items'}
+{'trial': 5, 'before': '"pid 66668, ptpcamerad"', 'success': True, 'attempts': 1, 'initMs': 3, 'err': '', 'ownerAfter': '"pid 65306, Electron Helper "', 'walk': '14 items'}
+
+Before the trials, the same app had failed its own connect while ptpcamerad owned the phone:
+  "Kalam Mode" / "Android device is either busy or not connected"
+
+== 3. Contrast: manual kill, then the app's own Refresh button (spike kernel, libusb app, after replug) ==
+
+$ pkill -9 -x ptpcamerad; pkill -9 -x mscamerad-xpc; <click Pixel-pane Refresh over CDP>; sleep 6
+  |   "UsbExclusiveOwner" = "pid 90013, ptpcamerad"
+  UI: "Android device is either busy or not connected"
+  harness walk /OpenMTP-t99-test -> "mtp: cannot run operation GetObjectHandles, device is not open"
+Then the in-process sequence (Dispose; pkill -9 both; Initialize) on the same app:
+  { "attempt": 1, "initErr": "", "ms": 9, ... }   owner -> "pid 67011, Electron Helper "

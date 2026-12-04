@@ -1,0 +1,89 @@
+[
+  {
+    "op": "list root",
+    "result": "pass",
+    "ms": 126,
+    "n": 13
+  },
+  {
+    "op": "list deep folder",
+    "result": "pass",
+    "ms": 188,
+    "path": "/Android/data/com.google.android.apps.maps/testdata",
+    "depth": 3
+  },
+  {
+    "op": "mkdir /OpenMTP-t99-test (may already exist)",
+    "result": "pass",
+    "ms": 377
+  },
+  {
+    "op": "mkdir /OpenMTP-t99-test/proxy",
+    "result": "pass",
+    "ms": 156
+  },
+  {
+    "op": "upload small-1k.bin",
+    "result": "pass",
+    "ms": 201,
+    "speed": 0.01
+  },
+  {
+    "op": "upload mid-40m.bin",
+    "result": "pass",
+    "ms": 763,
+    "speed": 47.71
+  },
+  {
+    "op": "upload zero-0b.bin",
+    "result": "pass",
+    "ms": 304,
+    "speed": 0
+  },
+  {
+    "op": "list scratch after upload",
+    "result": "pass",
+    "ms": 172,
+    "files": ["small-1k.bin:1024", "mid-40m.bin:41943040", "zero-0b.bin:0"]
+  },
+  {
+    "op": "download small-1k.bin",
+    "result": "pass",
+    "ms": 356,
+    "speed": 0.02,
+    "sha256Match": true,
+    "size": 1024
+  },
+  {
+    "op": "download mid-40m.bin",
+    "result": "pass",
+    "ms": 718,
+    "speed": 111.13,
+    "sha256Match": true,
+    "size": 41943040
+  },
+  {
+    "op": "download zero-0b.bin",
+    "result": "pass",
+    "ms": 311,
+    "speed": 0,
+    "sha256Match": true,
+    "size": 0
+  },
+  {
+    "op": "rename small-1k.bin",
+    "result": "pass",
+    "ms": 170
+  },
+  {
+    "op": "delete zero-0b.bin",
+    "result": "pass",
+    "ms": 248
+  },
+  {
+    "op": "list scratch after rename+delete",
+    "result": "pass",
+    "ms": 180,
+    "files": ["mid-40m.bin:41943040", "small-1k-renamed.bin:1024"]
+  }
+]

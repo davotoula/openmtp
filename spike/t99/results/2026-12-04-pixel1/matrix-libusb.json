@@ -1,0 +1,89 @@
+[
+  {
+    "op": "list root",
+    "result": "pass",
+    "ms": 23,
+    "n": 14
+  },
+  {
+    "op": "list deep folder",
+    "result": "pass",
+    "ms": 25,
+    "path": "/Android/data/com.google.android.apps.maps/testdata",
+    "depth": 3
+  },
+  {
+    "op": "mkdir /OpenMTP-t99-test (may already exist)",
+    "result": "pass",
+    "ms": 14
+  },
+  {
+    "op": "mkdir /OpenMTP-t99-test/libusb",
+    "result": "pass",
+    "ms": 282
+  },
+  {
+    "op": "upload small-1k.bin",
+    "result": "pass",
+    "ms": 305,
+    "speed": 0.09
+  },
+  {
+    "op": "upload mid-40m.bin",
+    "result": "pass",
+    "ms": 704,
+    "speed": 99.04
+  },
+  {
+    "op": "upload zero-0b.bin",
+    "result": "pass",
+    "ms": 546,
+    "speed": 0
+  },
+  {
+    "op": "list scratch after upload",
+    "result": "pass",
+    "ms": 29,
+    "files": ["small-1k.bin:1024", "mid-40m.bin:41943040", "zero-0b.bin:0"]
+  },
+  {
+    "op": "download small-1k.bin",
+    "result": "pass",
+    "ms": 43,
+    "speed": 2.7,
+    "sha256Match": true,
+    "size": 1024
+  },
+  {
+    "op": "download mid-40m.bin",
+    "result": "pass",
+    "ms": 436,
+    "speed": 1.78,
+    "sha256Match": true,
+    "size": 41943040
+  },
+  {
+    "op": "download zero-0b.bin",
+    "result": "pass",
+    "ms": 46,
+    "speed": 0,
+    "sha256Match": true,
+    "size": 0
+  },
+  {
+    "op": "rename small-1k.bin",
+    "result": "pass",
+    "ms": 279
+  },
+  {
+    "op": "delete zero-0b.bin",
+    "result": "pass",
+    "ms": 102
+  },
+  {
+    "op": "list scratch after rename+delete",
+    "result": "pass",
+    "ms": 76,
+    "files": ["mid-40m.bin:41943040", "small-1k-renamed.bin:1024"]
+  }
+]

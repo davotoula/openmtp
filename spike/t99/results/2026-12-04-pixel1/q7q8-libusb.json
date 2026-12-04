@@ -1,0 +1,61 @@
+{
+  "init": "",
+  "up": {
+    "label": "q7-libusb",
+    "direction": "upload",
+    "transfer": {
+      "err": "an error occured while uploading files. LIBUSB_ERROR_TIMEOUT",
+      "wallMs": 33435
+    },
+    "listings": [
+      {
+        "i": 0,
+        "ms": 30000,
+        "during": true,
+        "err": "TIMEOUT 30s"
+      }
+    ],
+    "filesAfter": [],
+    "sizeOk": null
+  },
+  "down": {
+    "label": "q7-libusb-dl",
+    "direction": "download",
+    "transfer": {
+      "err": "mtp: cannot run operation GetObjectHandles, device is not open",
+      "wallMs": 0
+    },
+    "listings": [],
+    "filesAfter": [],
+    "sizeOk": false
+  },
+  "latency": [
+    {
+      "run": 1,
+      "totalMs": 54,
+      "initMs": 4,
+      "storagesMs": 3,
+      "walkMs": 12,
+      "err": "",
+      "n": 14
+    },
+    {
+      "run": 2,
+      "totalMs": 50,
+      "initMs": 4,
+      "storagesMs": 1,
+      "walkMs": 13,
+      "err": "",
+      "n": 14
+    },
+    {
+      "run": 3,
+      "totalMs": 50,
+      "initMs": 3,
+      "storagesMs": 1,
+      "walkMs": 14,
+      "err": "",
+      "n": 14
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "dir": "up",
+    "run": 1,
+    "result": "pass",
+    "wallMs": 47751,
+    "speed": 2.57
+  },
+  {
+    "dir": "down",
+    "run": 1,
+    "result": "pass",
+    "wallMs": 23560,
+    "speed": 44.76,
+    "size": 1073741824
+  },
+  {
+    "dir": "cleanup",
+    "run": 1,
+    "result": "pass"
+  },
+  {
+    "dir": "up",
+    "run": 2,
+    "result": "pass",
+    "wallMs": 57367,
+    "speed": 1.42
+  },
+  {
+    "dir": "down",
+    "run": 2,
+    "result": "pass",
+    "wallMs": 14262,
+    "speed": 51.43,
+    "size": 1073741824
+  },
+  {
+    "dir": "cleanup",
+    "run": 2,
+    "result": "pass"
+  },
+  {
+    "dir": "up",
+    "run": 3,
+    "result": "pass",
+    "wallMs": 70700,
+    "speed": 0.76
+  },
+  {
+    "dir": "down",
+    "run": 3,
+    "result": "pass",
+    "wallMs": 36194,
+    "speed": 37.58,
+    "size": 1073741824
+  },
+  {
+    "dir": "cleanup",
+    "run": 3,
+    "result": "pass"
+  }
+]

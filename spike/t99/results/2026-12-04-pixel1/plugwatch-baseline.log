@@ -1,0 +1,41 @@
+13:36:42 ATTACH ptp-ifaces=1 owner=["pid 33965, Electron Helper " ] daemons=[]
+13:36:57 +15s owner=["pid 33965, Electron Helper " ] daemons=[] app=CONNECTED?
+13:37:08 DETACH
+13:37:13 ATTACH ptp-ifaces=1 owner=[] daemons=[]
+13:37:28 +15s owner=[] daemons=[] app=CONNECTED?
+13:37:29 DETACH
+13:37:30 ATTACH ptp-ifaces=1 owner=[] daemons=[]
+13:37:45 +15s owner=[] daemons=[] app=CONNECTED?
+13:37:51 DETACH
+13:37:54 ATTACH ptp-ifaces=1 owner=[] daemons=[]
+13:38:09 +15s owner=[] daemons=[] app=CONNECTED?
+13:38:15 DETACH
+13:38:20 ATTACH ptp-ifaces=1 owner=[] daemons=[]
+13:38:36 +15s owner=[] daemons=[] app=CONNECTED?
+13:38:43 DETACH
+13:38:47 ATTACH ptp-ifaces=1 owner=[] daemons=[]
+13:39:02 +15s owner=[] daemons=[] app=CONNECTED?
+13:40:47 DETACH
+13:40:53 ATTACH ptp-ifaces=1 owner=["pid 37150, ptpcamerad" ] daemons=[37149 mscamerad-xpc 37150 ptpcamerad ]
+13:41:08 +15s owner=["pid 37150, ptpcamerad" ] daemons=[37149 mscamerad-xpc 37150 ptpcamerad ] app=CONNECTED?
+13:42:02 DETACH
+13:42:03 ATTACH ptp-ifaces=1 owner=["pid 37150, ptpcamerad" ] daemons=[37149 mscamerad-xpc 37150 ptpcamerad 38420 mscamerad-xpc ]
+13:42:18 +15s owner=["pid 37150, ptpcamerad" ] daemons=[37149 mscamerad-xpc 37150 ptpcamerad 38420 mscamerad-xpc ] app=NOT-CONNECTED
+14:20:52 DETACH
+14:20:56 ATTACH ptp-ifaces=1 owner=["pid 37150, ptpcamerad" ] daemons=[37150 ptpcamerad 38420 mscamerad-xpc ]
+14:21:11 +15s owner=["pid 37150, ptpcamerad" ] daemons=[37150 ptpcamerad 38420 mscamerad-xpc ] app=node:internal/deps/undici/undici:15456
+14:22:06 DETACH
+14:22:07 ATTACH ptp-ifaces=1 owner=["pid 63548, ptpcamerad" ] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ]
+14:22:22 +15s owner=["pid 63548, ptpcamerad" ] daemons=[63548 ptpcamerad 63549 mscamerad-xpc ] app=NOT-CONNECTED
+14:38:46 DETACH
+14:39:13 ATTACH ptp-ifaces=1 owner=["pid 67545, ptpcamerad" ] daemons=[67545 ptpcamerad 67546 mscamerad-xpc 67547 mscamerad-xpc ]
+14:39:28 +15s owner=["pid 67545, ptpcamerad" ] daemons=[67545 ptpcamerad 67546 mscamerad-xpc 67547 mscamerad-xpc ] app=CONNECTED?
+14:46:11 DETACH
+14:46:38 ATTACH ptp-ifaces=1 owner=["pid 90398, ptpcamerad" ] daemons=[90398 ptpcamerad 90400 mscamerad-xpc 92254 mscamerad-xpc ]
+14:46:53 +15s owner=["pid 90398, ptpcamerad" ] daemons=[90398 ptpcamerad 90400 mscamerad-xpc 92254 mscamerad-xpc ] app=CONNECTED?
+14:54:39 DETACH
+14:54:40 ATTACH ptp-ifaces=1 owner=["pid 6549, ptpcamerad" ] daemons=[6549 ptpcamerad 6550 mscamerad-xpc 6551 mscamerad-xpc 6563 mscamerad-xpc ]
+14:54:56 +15s owner=["pid 3902, Electron Helper " ] daemons=[9677 ptpcamerad 9678 mscamerad-xpc 9679 mscamerad-xpc 9680 mscamerad-xpc ] app=CONNECTED?
+15:00:14 DETACH
+15:00:16 ATTACH ptp-ifaces=1 owner=["pid 10475, ptpcamerad" ] daemons=[10475 ptpcamerad 10476 mscamerad-xpc 10477 mscamerad-xpc ]
+15:00:32 +15s owner=["pid 10475, ptpcamerad" ] daemons=[10475 ptpcamerad 10476 mscamerad-xpc 10477 mscamerad-xpc ] app=node:internal/deps/undici/undici:15456
