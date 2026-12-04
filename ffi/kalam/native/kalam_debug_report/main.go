@@ -3,11 +3,20 @@
 package main
 
 import (
-	"github.com/ganeshrvel/go-mtpx"
 	"log"
+	"runtime"
+
+	"github.com/ganeshrvel/go-mtpfs/mtp"
+	"github.com/ganeshrvel/go-mtpx"
 )
 
-func main() {
+// go-mtpfs#7's ImageCaptureCore bridge refuses to open from the main thread and
+// needs that thread to run the main loop, as the PR's own CLI does.
+func init() { runtime.LockOSThread() }
+
+func main() { mtp.RunMainLoop(run) }
+
+func run() {
 	log.Println("======================================================")
 	log.Println("start kalam debug log")
 	log.Printf("------------------------------------------------------\n")
