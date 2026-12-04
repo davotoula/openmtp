@@ -238,7 +238,8 @@ export default merge(baseConfig, {
       webSocketURL: `ws://localhost:${PORT}/ws`,
       overlay: false,
       // otherwise inherits infrastructureLogging.level and hides the
-      // [webpack-dev-server]/[HMR] info lines in the window console
+      // [webpack-dev-server] info lines (connect, rebuild, hot update) in
+      // the window console
       logging: 'info',
     },
     historyApiFallback: {
