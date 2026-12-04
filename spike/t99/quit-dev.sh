@@ -8,4 +8,6 @@ LABEL=$1; PORT=${2:-9334}; P=$T99_WORK/runs/$LABEL
 node $KIT_DIR/harness/cdp.mjs $PORT "(setTimeout(() => require('@electron/remote').app.quit(), 50), 'quitting')"
 for i in {1..30}; do kill -0 $(cat $P/pid) 2>/dev/null || { echo "exited"; break; }; sleep 1; done
 kill -0 $(cat $P/pid) 2>/dev/null && echo "STILL RUNNING pid $(cat $P/pid)"
-setopt nullglob; ls $P/ud/Singleton* 2>/dev/null; true
+# zsh: with nullglob and no match, a bare `ls` would list the cwd; check the array instead.
+setopt nullglob; locks=($P/ud/Singleton*)
+if (( $#locks )); then print -l "STALE SINGLETON LOCKS:" $locks; else echo "no Singleton locks"; fi
