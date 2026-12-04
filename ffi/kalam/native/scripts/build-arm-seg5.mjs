@@ -22,7 +22,6 @@
 import 'zx/globals';
 import fs from 'fs-extra';
 import { packageDirectory } from 'pkg-dir';
-import replace from 'replace';
 import chalk from 'chalk';
 import macosVersion from 'macos-version';
 
@@ -217,13 +216,14 @@ async function runPrerequisites({ bottles }) {
       console.info(
         `[${bottlePath.identifier}] replacing the string '@@HOMEBREW_CELLAR@@' in the pkg-config file...\n`
       );
-      await replace({
-        regex: '@@HOMEBREW_CELLAR@@',
-        replacement: bottlePath.pkgConfigPrefix,
-        paths: [bottlePath.pkgconfig],
-        recursive: false,
-        silent: false,
-      });
+      const pkgConfig = await fs.readFile(bottlePath.pkgconfig, 'utf8');
+      await fs.writeFile(
+        bottlePath.pkgconfig,
+        pkgConfig.replaceAll(
+          '@@HOMEBREW_CELLAR@@',
+          () => bottlePath.pkgConfigPrefix
+        )
+      );
     } else {
       console.info(
         `skipping the processing of the pkg config which was downloaded from the custom file path`

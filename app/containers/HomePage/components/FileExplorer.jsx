@@ -417,6 +417,23 @@ class FileExplorer extends Component {
         return;
       }
 
+      // A running transfer owns the phone connection. Reconnecting here would
+      // re-initialise kalam and close the device under the transfer, which may
+      // be in the middle of a USB reset after the phone dropped off the bus:
+      // libusb then uses the freed handle and the renderer crashes. The
+      // transfer reports its own failure, and the listing is reloaded when its
+      // result dialog (completedStats) is dismissed.
+      const { fileTransferProgess } = this.props;
+
+      if (fileTransferProgess.toggle && !fileTransferProgess.completedStats) {
+        log.info(
+          `ignored ${eventName} during a transfer`,
+          'FileExplorer._handleUsbHotplugEvent'
+        );
+
+        return;
+      }
+
       // if [this.usbHotplug] is null then set the object
       if (!this.usbHotplug) {
         this.usbHotplug = {
