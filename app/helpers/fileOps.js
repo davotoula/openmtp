@@ -56,5 +56,5 @@ export const createDirSync = async (newFolderPath) => {
 };
 
 export const deleteFilesSync = (filePath) => {
-  _rmSync(filePath, { recursive: true, force: true, maxRetries: 3 });
+  _rmSync(filePath, { recursive: true, force: true });
 };
