@@ -221,7 +221,9 @@ export default merge(baseConfig, {
 
   devServer: {
     port: PORT,
-    compress: true,
+    // gzip/brotli of the multi-MB inline-source-map bundle costs time on
+    // every reload and saves nothing over localhost
+    compress: false,
     // 'only': apply hot updates, never fall back to a full page reload
     hot: 'only',
     headers: { 'Access-Control-Allow-Origin': '*' },
