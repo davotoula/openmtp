@@ -219,7 +219,9 @@
   },
   "resolutions": {
     "node-abi": "^3.104.0",
-    "lint-staged/micromatch": "^4.0.8"
+    "lint-staged/micromatch": "^4.0.8",
+    "**/app-builder-lib/minimatch": "^11.0.8",
+    "**/@electron/universal/minimatch": "^11.0.8"
   },
   "overrides": {
     "semver-regex": "^3.1.4",
