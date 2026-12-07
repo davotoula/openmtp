@@ -1,7 +1,6 @@
 import path from 'path';
 import { promisify } from 'node:util';
 import junk from 'junk';
-import rimraf from 'rimraf';
 import mkdirp from 'mkdirp';
 import macosVersion from 'macos-version';
 import {
@@ -12,6 +11,7 @@ import {
   rename as fsRename,
   readlink,
   realpathSync,
+  rm as fsRm,
 } from 'fs';
 import findLodash from 'lodash/find';
 import { log } from '../../../utils/log';
@@ -85,7 +85,7 @@ export class FileExplorerLocalDataSource {
   _delete = (file) => {
     try {
       return new Promise((resolve) => {
-        rimraf(file, {}, (error) => {
+        fsRm(file, { recursive: true, force: true, maxRetries: 3 }, (error) => {
           resolve({
             data: null,
             stderr: error,
