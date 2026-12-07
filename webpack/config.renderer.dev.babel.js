@@ -225,13 +225,10 @@ export default merge(baseConfig, {
     // 'only': apply hot updates, never fall back to a full page reload
     hot: 'only',
     headers: { 'Access-Control-Allow-Origin': '*' },
-    devMiddleware: {
-      publicPath: '/dist/',
-    },
-    static: {
-      directory: PATHS.dist,
-      watch: false,
-    },
+    // everything the window loads from this server is under
+    // output.publicPath (/dist/), which the dev middleware serves; left
+    // unset, static would serve and watch ./public
+    static: false,
     client: {
       // app.html is a file:// page; point the client at this server
       webSocketURL: `ws://localhost:${PORT}/ws`,
@@ -240,10 +237,6 @@ export default merge(baseConfig, {
       // [webpack-dev-server] info lines (connect, rebuild, hot update) in
       // the window console
       logging: 'info',
-    },
-    historyApiFallback: {
-      verbose: true,
-      disableDotRule: false,
     },
     onListening() {
       if (process.env.START_HOT) {
