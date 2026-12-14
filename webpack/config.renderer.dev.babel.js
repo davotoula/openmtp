@@ -225,7 +225,9 @@ export default merge(baseConfig, {
     compress: false,
     // 'only': apply hot updates, never fall back to a full page reload
     hot: 'only',
-    headers: { 'Access-Control-Allow-Origin': '*' },
+    // 'all', not a list: app.html is a file:// page, so its <script> requests
+    // carry no Origin, and allowedOrigins entries must be http(s) origins
+    allowedOrigins: 'all',
     // everything the window loads from this server is under
     // output.publicPath (/dist/), which the dev middleware serves; left
     // unset, static would serve and watch ./public
