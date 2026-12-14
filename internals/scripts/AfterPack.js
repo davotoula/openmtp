@@ -1,6 +1,5 @@
 const path = require('path');
 const { execFileSync } = require('child_process');
-const glob = require('glob');
 const fs = require('fs-extra');
 
 // Invoked by absolute path rather than by name: resolving `codesign` through
@@ -42,7 +41,10 @@ exports.default = async (context) => {
   const PLATFORM = context.packager.platform.name;
 
   const cwd = path.join(`${APP_OUT_DIR}`, `${APP_NAME}.app/Contents/Resources`);
-  const lproj = glob.sync('*.lproj', { cwd });
+  const lproj = fs
+    .readdirSync(cwd)
+    .filter((name) => name.endsWith('.lproj'))
+    .sort();
   const _promises = [];
 
   switch (PLATFORM) {
