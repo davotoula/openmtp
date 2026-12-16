@@ -47,9 +47,7 @@ export const processMtpBuffer = async ({ error, stderr, mtpMode }) => {
           }${EOL}Error type: ${stderr ?? ''}`,
           'processKalamMtpBuffer',
           null,
-          result.reportError === true,
-          // do not report 'device changed' error
-          stderr !== MTP_ERROR.ErrorDeviceChanged
+          result.reportError === true
         );
       }
     }

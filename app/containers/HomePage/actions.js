@@ -530,7 +530,6 @@ export function churnMtpBuffer({
         error: mtpError,
         throwAlert: mtpThrowAlert,
         logError: mtpLogError,
-        reportError: mtpReportError,
       } = await processMtpBuffer({ error, stderr, mtpMode });
 
       dispatch(
@@ -551,16 +550,9 @@ export function churnMtpBuffer({
       }
 
       if (mtpError) {
-        log.error(
-          mtpError,
-          'churnMtpBuffer.mtpError',
-          mtpLogError,
-          true,
-          mtpReportError === true,
-          false
-        );
-        log.error(error, 'churnMtpBuffer.error', true, true, false);
-        log.error(stderr, 'churnMtpBuffer.stderr', true, true, false);
+        log.error(mtpError, 'churnMtpBuffer.mtpError', mtpLogError, true);
+        log.error(error, 'churnMtpBuffer.error', true, true);
+        log.error(stderr, 'churnMtpBuffer.stderr', true, true);
 
         if (mtpThrowAlert) {
           dispatch(throwAlert({ message: mtpError.toString() }));

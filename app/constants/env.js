@@ -9,14 +9,12 @@ const isDebug = process.env.DEBUG_PROD === 'true';
 
 const config = {
   dev: {
-    reportToSenty: false,
     enableGoogleAnalytics: false,
     enableMixpanelAnalytics: false,
     disableReactWarnings: true,
     allowDevelopmentEnvironment: true,
   },
   prod: {
-    reportToSenty: false,
     // Off in this fork: the service keys belong to upstream's analytics
     // projects, and the stored enableAnalytics setting can't be relied on to
     // turn it off for users who already ran a build with it defaulting to true.
@@ -26,7 +24,6 @@ const config = {
     allowDevelopmentEnvironment: false,
   },
   debug: {
-    reportToSenty: false,
     enableGoogleAnalytics: true,
     enableMixPanelAnalytics: true,
     disableReactWarnings: false,

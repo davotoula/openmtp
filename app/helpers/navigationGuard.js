@@ -68,8 +68,7 @@ const handOff = (url, decision, source) => {
     log.info(`Opening in the default browser: ${url}`, title, true, true);
     shell.openExternal(url).catch((e) => log.error(e, title, true, true));
   } else {
-    // not reported: a denied URL can be a local file path
-    log.error(`Blocked navigation to: ${url}`, title, true, true, false);
+    log.error(`Blocked navigation to: ${url}`, title, true, true);
   }
 };
 
