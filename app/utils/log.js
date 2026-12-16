@@ -157,13 +157,10 @@ export const log = {
       const _error = `${sectionSeperator}${EOL}${_appInfo}${EOL}${_mtpMode}${EOL}${_date}${EOL}${_osInfo}${EOL}${_deviceInfoStrigified}${logType}: ${err}${EOL}${sectionSeperator}${EOL}`;
 
       appendFileAsync(logFile, _error);
-    } catch (logFailure) {
+    } catch (error_) {
       // Not log.error: the logger is what failed, and calling it again would
       // re-enter the same failure.
-      console.error(
-        logFailure,
-        `log.doLog could not write the entry "${title}"`
-      );
+      console.error(error_, `log.doLog could not write the entry "${title}"`);
     }
   },
 };
