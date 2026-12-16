@@ -97,15 +97,15 @@ export const log = {
   },
 
   /**
+   * Never throws: a failure while building the entry is printed with
+   * console.error instead of reaching the caller (appendFileAsync reports its
+   * own write errors).
    *
    * @param {any} e - error
    * @param {string|null} title
    * @param {string|null}  customError
    * @param {boolean} logError - should log the error to the log file
    * @param {boolean} isError - is an error or info
-   *
-   * Never throws: a failure while building or writing the entry is printed
-   * with console.error, so it cannot reach the caller.
    */ doLog(
     e,
     title = null,
@@ -161,7 +161,8 @@ export const log = {
       // Not log.error: the logger is what failed, and calling it again would
       // re-enter the same failure.
       console.error(
-        `log.doLog could not write the entry "${title}": ${logFailure}`
+        logFailure,
+        `log.doLog could not write the entry "${title}"`
       );
     }
   },
