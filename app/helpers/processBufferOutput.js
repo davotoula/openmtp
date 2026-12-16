@@ -37,7 +37,7 @@ export const processMtpBuffer = async ({ error, stderr, mtpMode }) => {
     const noMtpError = isNoMtpError({ error, stderr, mtpMode: MTP_MODE.kalam });
 
     if (stderr || error) {
-      // do not report no mtp error
+      // do not log no mtp error
       if (!noMtpError) {
         log.doLog(
           `MTP buffer o/p logging;${EOL}MTP Mode: ${
@@ -47,9 +47,7 @@ export const processMtpBuffer = async ({ error, stderr, mtpMode }) => {
           }${EOL}Error type: ${stderr ?? ''}`,
           'processKalamMtpBuffer',
           null,
-          result.reportError === true,
-          // do not report 'device changed' error
-          stderr !== MTP_ERROR.ErrorDeviceChanged
+          result.logBufferOutput === true
         );
       }
     }
@@ -109,7 +107,7 @@ export const mtpErrors = {
  * Helper function for processKalamMtpBuffer
  *
  * @param [stderr] variable will hold the kalam ffi errorTypes
- * @return {Promise<{throwAlert: boolean, logError: boolean, mtpStatus: boolean, reportError: boolean, error: string}|{throwAlert: boolean, logError: boolean, mtpStatus: boolean, reportError: boolean, error: null}>}
+ * @return {Promise<{throwAlert: boolean, logError: boolean, mtpStatus: boolean, logBufferOutput: boolean, error: string}|{throwAlert: boolean, logError: boolean, mtpStatus: boolean, logBufferOutput: boolean, error: null}>}
  * @private
  */
 export const _processKalamMtpBuffer = async ({ stderr }) => {
@@ -133,7 +131,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
           throwAlert: true,
           logError: true,
           mtpStatus: false,
-          reportError: false,
+          logBufferOutput: false,
         };
       }
 
@@ -151,7 +149,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: false,
         logError: false,
         mtpStatus: false,
-        reportError: false,
+        logBufferOutput: false,
       };
 
     case MTP_ERROR.ErrorStorageFull:
@@ -160,7 +158,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: false,
-        reportError: false,
+        logBufferOutput: false,
       };
 
     case MTP_ERROR.ErrorNoStorage:
@@ -169,7 +167,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: false,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorStorageInfo:
@@ -178,7 +176,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: false,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorDeviceInfo:
@@ -187,7 +185,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: false,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorMultipleDevice:
@@ -196,7 +194,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: false,
-        reportError: false,
+        logBufferOutput: false,
       };
 
     case MTP_ERROR.ErrorDeviceSetup:
@@ -205,7 +203,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: false,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorSendObject:
@@ -214,7 +212,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorFileObjectRead:
@@ -223,7 +221,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorFileTransfer:
@@ -232,7 +230,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorInvalidPath:
@@ -241,7 +239,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorLocalFileRead:
@@ -250,7 +248,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorFilePermission:
@@ -259,7 +257,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorFileNotFound:
@@ -268,7 +266,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: false,
+        logBufferOutput: false,
       };
 
     case MTP_ERROR.ErrorListDirectory:
@@ -277,7 +275,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: true,
+        logBufferOutput: true,
       };
 
     case MTP_ERROR.ErrorAllowStorageAccess:
@@ -286,7 +284,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: false,
-        reportError: false,
+        logBufferOutput: false,
       };
 
     case MTP_ERROR.ErrorDeviceChanged:
@@ -295,7 +293,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: false,
         logError: true,
         mtpStatus: false,
-        reportError: false,
+        logBufferOutput: false,
       };
 
     case MTP_ERROR.ErrorMtpLockExists:
@@ -304,7 +302,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: false,
+        logBufferOutput: false,
       };
 
     case MTP_ERROR.ErrorDeviceLocked:
@@ -313,7 +311,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: false,
-        reportError: false,
+        logBufferOutput: false,
       };
 
     case MTP_ERROR.ErrorGeneral:
@@ -323,7 +321,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: true,
-        reportError: true,
+        logBufferOutput: true,
       };
   }
 };
@@ -334,7 +332,7 @@ export const _processKalamMtpBuffer = async ({ stderr }) => {
  *
  * @param [error] - error
  * @param [stderr] variable will hold the kalam ffi errorTypes
- * @return {Promise<{throwAlert: boolean, logError: boolean, mtpStatus: boolean, reportError: boolean, error: string}|{throwAlert: boolean, logError: boolean, mtpStatus: boolean, reportError: boolean, error: null}>}
+ * @return {Promise<{throwAlert: boolean, logError: boolean, mtpStatus: boolean, error: string}|{throwAlert: boolean, logError: boolean, mtpStatus: boolean, error: null}>}
  * @private
  */
 export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
@@ -426,7 +424,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
         throwAlert: true,
         logError: true,
         mtpStatus: false,
-        reportError: false,
       };
     }
 
@@ -435,8 +432,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: false,
       logError: false,
       mtpStatus: false,
-
-      reportError: false,
     };
   }
 
@@ -449,8 +444,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: false,
-
-      reportError: false,
     };
   }
 
@@ -463,8 +456,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: false,
-
-      reportError: true,
     };
   }
 
@@ -477,7 +468,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: false,
-      reportError: true,
     };
   }
 
@@ -490,7 +480,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: false,
-      reportError: true,
     };
   }
 
@@ -504,7 +493,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: false,
-      reportError: true,
     };
   }
 
@@ -517,7 +505,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: true,
-      reportError: true,
     };
   }
 
@@ -530,7 +517,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: true,
-      reportError: true,
     };
   }
 
@@ -543,7 +529,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: true,
-      reportError: true,
     };
   }
 
@@ -557,7 +542,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: true,
-      reportError: true,
     };
   }
 
@@ -570,7 +554,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
       throwAlert: true,
       logError: true,
       mtpStatus: true,
-      reportError: true,
     };
   }
 
@@ -580,7 +563,6 @@ export const _processLegacyMtpBuffer = async ({ error, stderr }) => {
     throwAlert: true,
     logError: true,
     mtpStatus: true,
-    reportError: true,
   };
 };
 

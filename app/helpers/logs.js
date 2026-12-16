@@ -2,7 +2,7 @@ import { PATHS } from '../constants/paths';
 import { undefinedOrNull } from '../utils/funcs';
 
 /**
- * Description - Strip user home directory path from the error before it is sent to sentry
+ * Description - Strip user home directory path from the error before it is logged
  * @param s
  * @return {string|string}
  */
