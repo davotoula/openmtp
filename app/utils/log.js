@@ -103,7 +103,10 @@ export const log = {
    * @param {string|null}  customError
    * @param {boolean} logError - should log the error to the log file
    * @param {boolean} isError - is an error or info
-   */ async doLog(
+   *
+   * Never throws: a failure while building or writing the entry is printed
+   * with console.error, so it cannot reach the caller.
+   */ doLog(
     e,
     title = null,
     customError = null,
@@ -114,44 +117,52 @@ export const log = {
       return null;
     }
 
-    const sectionSeperator = `=============================================================`;
+    try {
+      const sectionSeperator = `=============================================================`;
 
-    const logType = isError ? `Error` : `Info`;
-    let err = `${logType} title: ${title}${EOL}${logType} body: ${EOL}${e?.toString()}${EOL}`;
+      const logType = isError ? `Error` : `Info`;
+      let err = `${logType} title: ${title}${EOL}${logType} body: ${EOL}${e?.toString()}${EOL}`;
 
-    // if [e] is an Instance of Error then stringify it
-    if (isConsoleError(e)) {
-      err += `${logType} Stacktrace: ${EOL}${JSON.stringify(e.stack)}${EOL}`;
+      // if [e] is an Instance of Error then stringify it
+      if (isConsoleError(e)) {
+        err += `${logType} Stacktrace: ${EOL}${JSON.stringify(e.stack)}${EOL}`;
+      }
+
+      if (!isEmpty(customError)) {
+        err += `Custom ${logType}: ${customError?.toString()}${EOL}`;
+      }
+
+      // [Privacy] redact home directory path from the error log
+      err = redactHomeDirectory(err);
+
+      let _deviceInfoStrigified = '';
+      const deviceInfo = getDeviceInfo();
+      const mtpMode = getMtpModeSetting(settingsStorageForLog);
+      const uuid = getMachineId();
+
+      if (!isEmpty(deviceInfo)) {
+        Object.keys(deviceInfo).forEach((a) => {
+          const item = deviceInfo[a];
+
+          _deviceInfoStrigified += `${a}: ${item}${EOL}`;
+        });
+      }
+
+      const _date = `Date Time: ${dateTimeUnixTimestampNow({
+        monthInletters: true,
+      })}`;
+      const _appInfo = `${EOL}App Name: ${APP_NAME}${EOL}App Version: ${APP_VERSION}${EOL}UUID: ${uuid}`;
+      const _mtpMode = `${EOL}MTP Mode: ${mtpMode}`;
+      const _osInfo = `OS type: ${os.type()} / OS Platform: ${os.platform()} / OS Release: ${os.release()}`;
+      const _error = `${sectionSeperator}${EOL}${_appInfo}${EOL}${_mtpMode}${EOL}${_date}${EOL}${_osInfo}${EOL}${_deviceInfoStrigified}${logType}: ${err}${EOL}${sectionSeperator}${EOL}`;
+
+      appendFileAsync(logFile, _error);
+    } catch (logFailure) {
+      // Not log.error: the logger is what failed, and calling it again would
+      // re-enter the same failure.
+      console.error(
+        `log.doLog could not write the entry "${title}": ${logFailure}`
+      );
     }
-
-    if (!isEmpty(customError)) {
-      err += `Custom ${logType}: ${customError?.toString()}${EOL}`;
-    }
-
-    // [Privacy] redact home directory path from the error log
-    err = redactHomeDirectory(err);
-
-    let _deviceInfoStrigified = '';
-    const deviceInfo = getDeviceInfo();
-    const mtpMode = getMtpModeSetting(settingsStorageForLog);
-    const uuid = getMachineId();
-
-    if (!isEmpty(deviceInfo)) {
-      Object.keys(deviceInfo).forEach((a) => {
-        const item = deviceInfo[a];
-
-        _deviceInfoStrigified += `${a}: ${item}${EOL}`;
-      });
-    }
-
-    const _date = `Date Time: ${dateTimeUnixTimestampNow({
-      monthInletters: true,
-    })}`;
-    const _appInfo = `${EOL}App Name: ${APP_NAME}${EOL}App Version: ${APP_VERSION}${EOL}UUID: ${uuid}`;
-    const _mtpMode = `${EOL}MTP Mode: ${mtpMode}`;
-    const _osInfo = `OS type: ${os.type()} / OS Platform: ${os.platform()} / OS Release: ${os.release()}`;
-    const _error = `${sectionSeperator}${EOL}${_appInfo}${EOL}${_mtpMode}${EOL}${_date}${EOL}${_osInfo}${EOL}${_deviceInfoStrigified}${logType}: ${err}${EOL}${sectionSeperator}${EOL}`;
-
-    appendFileAsync(logFile, _error);
   },
 };
