@@ -99,9 +99,9 @@ export const log = {
   /**
    *
    * @param {any} e - error
-   * @param {boolean} logError - should log the error to the log file
-   * @param {string|null}  customError
    * @param {string|null} title
+   * @param {string|null}  customError
+   * @param {boolean} logError - should log the error to the log file
    * @param {boolean} isError - is an error or info
    */ async doLog(
     e,

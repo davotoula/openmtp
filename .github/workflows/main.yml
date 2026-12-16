@@ -30,8 +30,9 @@ jobs:
 
       # Dependency lifecycle scripts are disabled: none of them is needed to
       # build (they download the Electron runtime, install git hooks, verify
-      # koffi's bundled N-API prebuild, or print attribution notices). The one step that is needed -- compiling the native modules
-      # bundled into the app against Electron's headers -- runs explicitly below.
+      # koffi's bundled N-API prebuild, or print attribution notices). The one
+      # step that is needed -- compiling the native modules bundled into the
+      # app against Electron's headers -- runs explicitly below.
       #
       # --ignore-scripts leaves node_modules/electron without a binary, and
       # nothing in this job needs one: electron-builder fetches the runtime zip
