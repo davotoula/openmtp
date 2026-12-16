@@ -15,9 +15,6 @@ $ cd openmtp
 
 # install yarn
 npm install -g yarn
-
-# install sentry cli
-npm -g i @sentry/cli
 ```
 
 ```shell
@@ -71,12 +68,6 @@ $ "/path/to/OpenMTP.app/Contents/MacOS/OpenMTP" --remote-debugging-port=6363
     - `APPLE_TEAM_ID`: `<Apple Team ID>`
       - To get Team ID, go to your [Apple Developer Account](https://developer.apple.com/account#MembershipDetailsCard)
       - Then click on "Membership details", and there you will find your Team ID.
-    - `SENTRY_URL`: `https://sentry.io/`
-    - `SENTRY_ORG`: `<Sentry Organization Name>`
-    - `SENTRY_PROJECT`: `<Sentry Project>`
-    - `SENTRY_TOKEN_ID`: `<Sentry Auth Token>`
-      - Find it from here: [Auth Tokens](https://sentry.io/settings/account/api/auth-tokens)
-      - Scopes: `event:admin, event:read, member:read, org:read, project:read, project:releases, team:read`
     - `GITHUB_TOKEN`: `Personal access token`
       - There are two options available:
         1. **Fine-grained personal access tokens**
@@ -138,17 +129,6 @@ security add-generic-password -a "<apple-developer-account-username>" -w <app-sp
 
 - Log into your [Apple App Store Connect Account](https://appstoreconnect.apple.com/agreements/# 'Apple App Store Connect Account') and accept the presented terms and conditions
 - The statuses shall turn _Active_
-
-**Sentry**
-
-- Auth Tokens Settings page: [https://sentry.io/settings/account/api/auth-tokens/](https://sentry.io/settings/account/api/auth-tokens/)
-
-```shell
-npm install -g @sentry/wizard
-sentry-wizard --integration electron
-
-sentry-cli login
-```
 
 **Packaging**
 Instructions: [https://www.electron.build/code-signing](https://www.electron.build/code-signing 'https://www.electron.build/code-signing')
