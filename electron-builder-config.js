@@ -54,9 +54,10 @@ module.exports = () => {
   return {
     productName: 'OpenMTP-resume',
     appId: 'com.davotoula.openmtp-resume',
-    // This fork has no Apple Developer ID, so electron-builder finds no signing
-    // identity and would abort the build here. AfterPack applies an ad-hoc
-    // signature instead; re-enable this if a real certificate is ever configured.
+    // Releases are Developer ID signed and notarized, using the credentials in
+    // the environment (see hasSigningIdentity above). This stays false so that
+    // a build without those credentials still succeeds: electron-builder would
+    // otherwise abort for want of an identity, and AfterPack ad-hoc signs it.
     forceCodeSigning: false,
     // eslint-disable-next-line no-template-curly-in-string
     artifactName: '${name}-${version}-${os}-${arch}.${ext}',
@@ -65,9 +66,9 @@ module.exports = () => {
     afterSign: './internals/scripts/Notarize.js',
     npmRebuild: false,
     // Points at this fork so `--publish always` uploads here rather than to the
-    // upstream repository. The generated app-update.yml is inert while
-    // auto-update is disabled in main.dev.js, but it should still not advertise
-    // upstream as this build's update source.
+    // upstream repository. It also generates the app-update.yml that the
+    // auto-updater (enabled in main.dev.js) reads, so installed builds check
+    // this fork's releases for updates, not upstream's.
     publish: [
       {
         provider: 'github',

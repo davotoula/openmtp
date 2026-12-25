@@ -1,6 +1,6 @@
 import React, { PureComponent } from 'react';
 import FileExplorerTableRowsRender from './FileExplorerTableBodyListRender';
-import { quickHash } from '../../../utils/funcs';
+import { quickHash, selectedIndexes } from '../../../utils/funcs';
 
 export default class FileExplorerTableBodyListWrapperRender extends PureComponent {
   constructor(props) {
@@ -17,13 +17,12 @@ export default class FileExplorerTableBodyListWrapperRender extends PureComponen
     this.state = {
       items: [],
     };
-
-    this.prevInQueueList = [];
   }
 
   componentDidMount() {
-    const { tableSort } = this.props;
+    const { tableSort, isSelected } = this.props;
 
+    this.prevInQueueList = selectedIndexes(tableSort, isSelected);
     this.recursiveFilesFetch(tableSort);
   }
 
@@ -43,18 +42,10 @@ export default class FileExplorerTableBodyListWrapperRender extends PureComponen
     if (nextDirectoryGeneratedTime !== directoryGeneratedTime) {
       this.clearRecursiveFilesFetchTimeOut();
 
-      this.prevInQueueList = [];
+      this.prevInQueueList = selectedIndexes(nextTableSort, isSelected);
       this.recursiveFilesFetch(nextTableSort);
     } else if (prevSelectedDirectoryLists !== nextSelectedDirectoryLists) {
-      const nextInQueueList = [];
-
-      nextTableSort.map((item, index) => {
-        if (isSelected(item.path)) {
-          nextInQueueList.push(index);
-        }
-
-        return item;
-      });
+      const nextInQueueList = selectedIndexes(nextTableSort, isSelected);
 
       [...this.prevInQueueList, ...nextInQueueList].map((index) => {
         this.setState(({ items }) => {

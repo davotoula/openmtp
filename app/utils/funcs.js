@@ -250,6 +250,16 @@ export const arrayIntersection = (array1, array2) => {
   return array1.filter((element) => array2.includes(element));
 };
 
+// indexes of the items in `list` whose path passes `isSelected`
+export const selectedIndexes = (list, isSelected) =>
+  list.reduce((indexes, item, index) => {
+    if (isSelected(item.path)) {
+      indexes.push(index);
+    }
+
+    return indexes;
+  }, []);
+
 export const keymapSearch = (keymap, keyedList) => {
   let matchedWith = null;
 

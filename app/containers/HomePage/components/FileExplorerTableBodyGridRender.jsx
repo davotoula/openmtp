@@ -101,7 +101,7 @@ class FileExplorerTableBodyGridRender extends PureComponent {
         }
         onDragStart={(event) => {
           if (!isSelected) {
-            onTableClick(item.path, deviceType, event, true, true);
+            onTableClick(item.path, deviceType, event, true);
           }
         }}
       >
@@ -110,7 +110,7 @@ class FileExplorerTableBodyGridRender extends PureComponent {
             className={styles.itemCheckBox}
             checked={isSelected}
             onClick={(event) =>
-              onTableClick(item.path, deviceType, event, true, true)
+              onTableClick(item.path, deviceType, event, true)
             }
           />
           {item.isFolder ? <RenderFolderIcon /> : <RenderFileIcon />}
