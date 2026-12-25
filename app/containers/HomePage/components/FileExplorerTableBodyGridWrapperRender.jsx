@@ -3,7 +3,7 @@ import { withStyles } from '@material-ui/core/styles';
 import TableCell from '@material-ui/core/TableCell';
 import TableRow from '@material-ui/core/TableRow';
 import FileExplorerTableGridRender from './FileExplorerTableBodyGridRender';
-import { quickHash } from '../../../utils/funcs';
+import { quickHash, selectedIndexes } from '../../../utils/funcs';
 import { styles } from '../styles/FileExplorerTableBodyGridWrapperRender';
 
 class FileExplorerTableBodyGridWrapperRender extends PureComponent {
@@ -21,14 +21,12 @@ class FileExplorerTableBodyGridWrapperRender extends PureComponent {
     this.state = {
       items: [],
     };
-
-    this.prevInQueueList = [];
   }
 
   componentDidMount() {
-    const { tableSort } = this.props;
+    const { tableSort, isSelected } = this.props;
 
-    this.prevInQueueList = this.selectedIndexes(tableSort);
+    this.prevInQueueList = selectedIndexes(tableSort, isSelected);
     this.recursiveFilesFetch(tableSort);
   }
 
@@ -39,7 +37,8 @@ class FileExplorerTableBodyGridWrapperRender extends PureComponent {
     directoryLists: nextDirectoryLists,
     ...nextParentProps
   }) {
-    const { directoryGeneratedTime, directoryLists, deviceType } = this.props;
+    const { directoryGeneratedTime, directoryLists, deviceType, isSelected } =
+      this.props;
     const prevSelectedDirectoryLists =
       directoryLists[deviceType].queue.selected;
     const nextSelectedDirectoryLists =
@@ -48,10 +47,10 @@ class FileExplorerTableBodyGridWrapperRender extends PureComponent {
     if (nextDirectoryGeneratedTime !== directoryGeneratedTime) {
       this.clearRecursiveFilesFetchTimeOut();
 
-      this.prevInQueueList = this.selectedIndexes(nextTableSort);
+      this.prevInQueueList = selectedIndexes(nextTableSort, isSelected);
       this.recursiveFilesFetch(nextTableSort);
     } else if (prevSelectedDirectoryLists !== nextSelectedDirectoryLists) {
-      const nextInQueueList = this.selectedIndexes(nextTableSort);
+      const nextInQueueList = selectedIndexes(nextTableSort, isSelected);
 
       [...this.prevInQueueList, ...nextInQueueList].map((index) => {
         this.setState(({ items }) => {
@@ -82,19 +81,6 @@ class FileExplorerTableBodyGridWrapperRender extends PureComponent {
   componentWillUnmount() {
     this.clearRecursiveFilesFetchTimeOut();
   }
-
-  // indexes of the items that are rendered as selected
-  selectedIndexes = (tableSort) => {
-    const { isSelected } = this.props;
-
-    return tableSort.reduce((indexes, item, index) => {
-      if (isSelected(item.path)) {
-        indexes.push(index);
-      }
-
-      return indexes;
-    }, []);
-  };
 
   recursiveFilesFetch = (tableSort) => {
     const { items } = this.state;

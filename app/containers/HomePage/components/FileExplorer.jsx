@@ -2307,13 +2307,7 @@ class FileExplorer extends Component {
     actionCreateSelectAllClick({ selected }, isChecked, deviceType);
   };
 
-  _handleTableClick = (
-    path,
-    deviceType,
-    event,
-    dontAppend = false,
-    modifierKeysEnable = false
-  ) => {
+  _handleTableClick = (path, deviceType, event, dontAppend = false) => {
     if (undefinedOrNull(path)) {
       return null;
     }
@@ -2365,10 +2359,13 @@ class FileExplorer extends Component {
     let _dontAppend = dontAppend;
     let newSelected = [];
 
-    // Read the modifiers from the mouse event itself. Tracking them with
-    // document keydown/keyup listeners left the state stuck whenever a keyup
-    // was missed (e.g. Command+Tab away from the window).
-    if (modifierKeysEnable && event && (event.shiftKey || event.metaKey)) {
+    // A modifier held during the event (Command+click, Shift+drag) adds to
+    // the selection instead of replacing it. Read from the event itself:
+    // tracking modifiers with document keydown/keyup listeners left the state
+    // stuck whenever a keyup was missed (e.g. Command+Tab away from the
+    // window). Keyboard callers never carry a modifier here, because their
+    // bindings have none (hotkeys only fires them with no modifier held).
+    if (event && (event.shiftKey || event.metaKey)) {
       _dontAppend = false;
     }
 
