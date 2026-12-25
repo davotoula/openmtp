@@ -1,20 +1,63 @@
-# Purpose of fork : File transfer resume, shift select range of files
+# OpenMTP-resume
 
-It happens quite often that a large file transfer is interrupted. This can be due to phone overheating, phone disk unreliable, loose cable and etc.
+A fork of OpenMTP, the Android file transfer app for macOS. I started it to resume interrupted
+transfers. Since then it has moved to a current Electron, signed builds and no tracking.
 
-I have added a features to:
+## Purpose of fork: resuming file transfers
 
-- Merge or skip directories already present on destination
-- Replace or skip same size files already present on destination
-- Replace or skip different size files already present on destination
-- 3 separate memories to "apply to all" for the above
-- Shift select ranges of files
-- Command select to add to the range
+It happens quite often that a large file transfer is interrupted. This can be due to the phone
+overheating, an unreliable phone disk, a loose cable, etc.
 
-Resume usage:
+This fork asks what to do with anything that is already on the destination:
 
-- Existing folders: Merge, apply to all
-- Existing files: Skip, apply to all
+- Folders: merge or skip
+- Files of the same size: replace or skip
+- Files of a different size: replace or skip
+- "Apply to all" is remembered separately for each of the three
+
+To resume, copy the same files again and answer:
+
+1. Existing folders: **Merge**, apply to all
+2. Existing files of the same size: **Skip**, apply to all
+3. Existing files of a different size: **Replace** (this is usually the file that was cut off)
+
+## What else is different from upstream
+
+Transfers:
+
+- Less overhead per file. Files without a conflict go to the device in one batch, and progress
+  arrives by callback instead of a poll every 500 ms.
+- The progress dialog shows the estimated time left and one average speed.
+- A summary after each transfer. Failed files are counted as failed (not as a success).
+- Shift-click selects a range of files. Command-click for single files works as before.
+
+Security:
+
+- Electron 45 instead of 18, for current Chromium and V8 security fixes.
+- An app window cannot be sent to another page. Web links open in your browser.
+- Dependencies are kept current with Dependabot.
+
+Privacy:
+
+- No analytics and no crash reporting.
+- The one routine network call is the update check on GitHub, and you can turn that off.
+
+Platform:
+
+- Apple Silicon only, macOS 13 or newer. There is no Intel build.
+- Kalam mode only. Legacy MTP mode went with the Intel-only `mtp-cli` binary.
+- Builds are signed with a Developer ID, notarized by Apple and update themselves from this
+  repo's releases.
+
+Fixes:
+
+- Opening `~/Pictures` no longer crashes the window.
+- Pulling the cable in the middle of a transfer no longer leaves a black window.
+
+Housekeeping:
+
+- Upstream's donation buttons and share prompts are removed.
+- Bug reports go to [this repo's Issues](https://github.com/davotoula/openmtp/issues).
 
 ## Installing this fork
 
@@ -59,7 +102,7 @@ _The rest of this README describes upstream OpenMTP, which this fork is based on
 - Author: [Ganesh Rathinavel](https://www.linkedin.com/in/ganeshrvel 'Ganesh Rathinavel')
 - Author's Website: [ganeshrvel.com](https://www.ganeshrvel.com 'ganeshrvel.com')
 - License: [MIT](https://github.com/ganeshrvel/openmtp/blob/master/LICENSE 'MIT')
-- System Requirements: macOS 10.14 (Mojave) or higher. macOS 10.13 and earlier have limited support and require OpenMTP v3.1.15 with Legacy MTP mode.
+- System Requirements (this fork): macOS 13 or newer on Apple Silicon.
 - Repo URL: [https://github.com/davotoula/openmtp](https://github.com/davotoula/openmtp 'https://github.com/davotoula/openmtp')
 
 ## Introduction
