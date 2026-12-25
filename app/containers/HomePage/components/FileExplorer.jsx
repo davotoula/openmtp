@@ -201,10 +201,6 @@ class FileExplorer extends Component {
 
     this.electronMenu = new Menu();
 
-    this.keyedAcceleratorList = {
-      shift: false,
-    };
-
     // Anchor for Shift-click range selection: the path of the last item
     // clicked WITHOUT Shift, per pane. Pure UI pointer (not Redux state).
     this.selectionAnchor = {
@@ -239,7 +235,6 @@ class FileExplorer extends Component {
       });
     }
 
-    this.registerAccelerators();
     this.registerAppUpdate();
     this.registerGenerateErrorReport();
     this.registerUsbHotplug();
@@ -266,8 +261,6 @@ class FileExplorer extends Component {
   componentWillUnmount() {
     const { actionCreatedDisposeMtp, deviceType } = this.props;
 
-    this.deregisterAccelerators();
-
     this.mainWindowRendererProcess.webContents.removeListener(
       'fileExplorerToolbarActionCommunication',
       () => {}
@@ -288,28 +281,6 @@ class FileExplorer extends Component {
 
     actionCreatedDisposeMtp({ deviceType });
   }
-
-  registerAccelerators = () => {
-    document.addEventListener(
-      'keydown',
-      this._handleAccelerator.bind(this, true)
-    );
-    document.addEventListener(
-      'keyup',
-      this._handleAccelerator.bind(this, false)
-    );
-  };
-
-  deregisterAccelerators = () => {
-    document.removeEventListener(
-      'keydown',
-      this._handleAccelerator.bind(this, false)
-    );
-    document.removeEventListener(
-      'keyup',
-      this._handleAccelerator.bind(this, false)
-    );
-  };
 
   registerAppUpdate = () => {
     const { deviceType } = this.props;
@@ -520,26 +491,6 @@ class FileExplorer extends Component {
       }
     } catch (e) {
       log.error(e, 'FileExplorer._handleUsbHotplugEvent');
-    }
-  };
-
-  _handleAccelerator = (pressed, event) => {
-    if (undefinedOrNull(event)) {
-      return;
-    }
-
-    switch (event.key) {
-      case 'Shift':
-      case 'shift':
-      case 'Meta':
-      case 'meta':
-        this.keyedAcceleratorList = {
-          ...this.keyedAcceleratorList,
-          shift: pressed,
-        };
-        break;
-      default:
-        break;
     }
   };
 
@@ -2361,7 +2312,7 @@ class FileExplorer extends Component {
     deviceType,
     event,
     dontAppend = false,
-    shiftKeyAcceleratorEnable = false
+    modifierKeysEnable = false
   ) => {
     if (undefinedOrNull(path)) {
       return null;
@@ -2414,7 +2365,10 @@ class FileExplorer extends Component {
     let _dontAppend = dontAppend;
     let newSelected = [];
 
-    if (shiftKeyAcceleratorEnable && this.keyedAcceleratorList.shift) {
+    // Read the modifiers from the mouse event itself. Tracking them with
+    // document keydown/keyup listeners left the state stuck whenever a keyup
+    // was missed (e.g. Command+Tab away from the window).
+    if (modifierKeysEnable && event && (event.shiftKey || event.metaKey)) {
       _dontAppend = false;
     }
 
