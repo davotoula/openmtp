@@ -302,7 +302,8 @@ export const removeArrayDuplicates = (array) => {
 };
 
 export const getPluralText = (string, count, customPluralString = null) => {
-  if (count > 1) {
+  // zero takes the plural too: "0 items", not "0 item"
+  if (count !== 1) {
     if (customPluralString) {
       return customPluralString;
     }
