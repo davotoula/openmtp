@@ -31,7 +31,8 @@ const styles = (theme) => ({
 
 /**
  * The dialogs of the name check that runs before an upload to the device:
- * a progress dialog while a slow check runs, then a block or a warning.
+ * a progress dialog while a slow check runs (no result yet), then a block
+ * or a warning.
  * onClose(true) uploads, onClose(false) cancels.
  */
 class UploadNameDialog extends PureComponent {
@@ -63,7 +64,7 @@ class UploadNameDialog extends PureComponent {
   }
 
   render() {
-    const { classes: styles, scanning, result, onClose } = this.props;
+    const { classes: styles, result, onClose } = this.props;
 
     if (result?.blocked.count > 0) {
       return (
@@ -106,7 +107,7 @@ class UploadNameDialog extends PureComponent {
 
     return (
       <ProgressBarDialog
-        trigger={scanning}
+        trigger
         fullWidthDialog
         maxWidthDialog="xs"
         titleText="Checking file and folder names…"

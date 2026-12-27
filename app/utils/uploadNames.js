@@ -27,41 +27,44 @@ export const getUploadNameIssue = (name, mtpMode) => {
   return { blocked, bytes, characters };
 };
 
-// Yields the source and everything beneath it, the way kalam's upload walk
-// sees them: symlinks are skipped, never followed, at any level. Only one
-// directory is open at a time.
-async function* walkUploadPaths(source, signal) {
+// Calls onItem with the source and every path beneath it, the way kalam's
+// upload walk sees them: symlinks are skipped, never followed, at any level.
+// Only one directory is read at a time.
+const walkUploadPaths = async (source, signal, onItem) => {
+  if (signal.aborted) {
+    return;
+  }
+
   const stats = await fs.lstat(source);
 
   if (stats.isSymbolicLink()) {
     return;
   }
 
-  yield source;
+  onItem(source);
 
   const directories = stats.isDirectory() ? [source] : [];
 
   while (directories.length > 0 && !signal.aborted) {
     const directory = directories.pop();
-
     // eslint-disable-next-line no-await-in-loop
-    for await (const entry of await fs.opendir(directory)) {
-      if (signal.aborted) {
+    const entries = await fs.readdir(directory, { withFileTypes: true });
+
+    entries.forEach((entry) => {
+      if (entry.isSymbolicLink()) {
         return;
       }
 
-      if (!entry.isSymbolicLink()) {
-        const entryPath = join(directory, entry.name);
+      const entryPath = join(directory, entry.name);
 
-        yield entryPath;
+      onItem(entryPath);
 
-        if (entry.isDirectory()) {
-          directories.push(entryPath);
-        }
+      if (entry.isDirectory()) {
+        directories.push(entryPath);
       }
-    }
+    });
   }
-}
+};
 
 const addIssue = (group, example) => {
   group.count += 1; // eslint-disable-line no-param-reassign
@@ -87,25 +90,20 @@ export const checkUploadNames = async (sources, mtpMode, signal) => {
   };
 
   for (const source of sources) {
-    if (signal.aborted) {
-      break;
-    }
-
     try {
       // eslint-disable-next-line no-await-in-loop
-      for await (const itemPath of walkUploadPaths(source, signal)) {
+      await walkUploadPaths(source, signal, (itemPath) => {
         const issue = getUploadNameIssue(basename(itemPath), mtpMode);
 
         if (issue) {
-          const { blocked, bytes, characters } = issue;
+          const { blocked, ...sizes } = issue;
 
           addIssue(blocked ? result.blocked : result.tooManyBytes, {
             relativePath: relative(dirname(source), itemPath),
-            bytes,
-            characters,
+            ...sizes,
           });
         }
-      }
+      });
     } catch (error) {
       result.errors.push({ source, error });
     }

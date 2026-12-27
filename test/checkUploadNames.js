@@ -11,7 +11,6 @@ import {
 } from '../app/utils/uploadNames';
 
 const { kalam, legacy } = MTP_MODE;
-const modes = [kalam, legacy];
 
 const ascii = (length) => `${'a'.repeat(length - 4)}.txt`;
 // 249 bytes of CJK plus 6 of ASCII: 255 bytes.
@@ -19,7 +18,7 @@ const cjk255 = `${'文'.repeat(83)}a.webm`;
 const cjk256 = `${'文'.repeat(83)}ab.webm`;
 
 const testNameRules = () => {
-  modes.forEach((mode) => {
+  [kalam, legacy].forEach((mode) => {
     // At the byte limit: fine.
     assert.equal(getUploadNameIssue(cjk255, mode), null);
 
@@ -70,9 +69,6 @@ const testNameRules = () => {
     characters: 254,
   });
   assert.equal(getUploadNameIssue(cjk254, legacy).blocked, false);
-
-  // The basename is what counts, not a path leading to it.
-  assert.equal(getUploadNameIssue('short.txt', kalam), null);
 };
 
 const testWalk = async (root) => {

@@ -207,7 +207,7 @@ class FileExplorer extends Component {
         },
       },
       directoryGeneratedTime: Date.now(),
-      // null, or { scanning, result } while a paste waits on the name check
+      // null, or { result } once a paste waiting on the name check shows a dialog
       uploadNameCheck: null,
     };
 
@@ -1776,7 +1776,7 @@ class FileExplorer extends Component {
 
     return new Promise((resolve) => {
       const showProgressTimer = setTimeout(() => {
-        this.setState({ uploadNameCheck: { scanning: true, result: null } });
+        this.setState({ uploadNameCheck: { result: null } });
       }, UPLOAD_NAME_CHECK_DIALOG_DELAY);
 
       const finish = (proceed) => {
@@ -1789,34 +1789,42 @@ class FileExplorer extends Component {
 
       this._finishUploadNameCheck = finish;
 
-      checkUploadNames(sources, mtpMode, controller.signal)
-        .then((result) => {
+      const check = async () => {
+        try {
+          const result = await checkUploadNames(
+            sources,
+            mtpMode,
+            controller.signal
+          );
+
           result.errors.forEach(({ source, error }) => {
             log.error(error, `_confirmUploadNames -> ${source}`);
           });
 
           // cancelled, or the paste target changed
           if (controller.signal.aborted) {
-            return null;
+            return;
           }
 
           if (result.blocked.count === 0 && result.tooManyBytes.count === 0) {
-            return finish(true);
+            finish(true);
+
+            return;
           }
 
           clearTimeout(showProgressTimer);
-          this.setState({ uploadNameCheck: { scanning: false, result } });
-
-          return null;
-        })
-        .catch((error) => {
+          this.setState({ uploadNameCheck: { result } });
+        } catch (error) {
           // the check never stops an upload that would have worked
           log.error(error, '_confirmUploadNames');
 
           if (!controller.signal.aborted) {
             finish(true);
           }
-        });
+        }
+      };
+
+      check();
     });
   };
 
@@ -2691,7 +2699,6 @@ class FileExplorer extends Component {
         />
         {uploadNameCheck && (
           <UploadNameDialog
-            scanning={uploadNameCheck.scanning}
             result={uploadNameCheck.result}
             onClose={this._handleUploadNameDialogClose}
           />
