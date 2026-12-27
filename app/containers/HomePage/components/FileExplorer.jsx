@@ -1792,38 +1792,38 @@ class FileExplorer extends Component {
       this._finishUploadNameCheck = finish;
 
       const check = async () => {
-        let isDialogShown = false;
+        const result = await checkUploadNames(
+          sources,
+          mtpMode,
+          controller.signal
+        );
 
-        try {
-          const result = await checkUploadNames(
-            sources,
-            mtpMode,
-            controller.signal
-          );
+        result.errors.forEach(({ source, error }) => {
+          log.error(error, `_confirmUploadNames -> ${source}`);
+        });
 
-          result.errors.forEach(({ source, error }) => {
-            log.error(error, `_confirmUploadNames -> ${source}`);
-          });
-
-          if (
-            !controller.signal.aborted &&
-            (result.blocked.count > 0 || result.tooManyBytes.count > 0)
-          ) {
-            clearTimeout(showProgressTimer);
-            this.setState({ uploadNameCheck: { result } });
-            isDialogShown = true;
-          }
-        } finally {
-          // unless a dialog now waits for the user, or the check was cancelled
-          // (whoever cancelled it has finished it), the upload goes ahead: the
-          // check never stops an upload that would have worked
-          if (!isDialogShown && !controller.signal.aborted) {
-            finish(true);
-          }
+        // cancelled, or the paste target changed
+        if (controller.signal.aborted) {
+          return;
         }
+
+        if (result.blocked.count === 0 && result.tooManyBytes.count === 0) {
+          finish(true);
+
+          return;
+        }
+
+        clearTimeout(showProgressTimer);
+        this.setState({ uploadNameCheck: { result } });
       };
 
       check().catch((error) => {
+        // the check never stops an upload that would have worked; finish
+        // first, so a throw from log.error cannot leave the paste pending
+        if (!controller.signal.aborted) {
+          finish(true);
+        }
+
         log.error(error, '_confirmUploadNames');
       });
     });
