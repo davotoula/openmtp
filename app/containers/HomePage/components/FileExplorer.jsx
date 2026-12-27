@@ -1779,17 +1779,21 @@ class FileExplorer extends Component {
         this.setState({ uploadNameCheck: { result: null } });
       }, UPLOAD_NAME_CHECK_DIALOG_DELAY);
 
+      // clears the pending check and settles the paste before anything that
+      // could throw, so a failure here cannot leave later pastes ignored
       const finish = (proceed) => {
+        this._finishUploadNameCheck = null;
         clearTimeout(showProgressTimer);
         controller.abort();
-        this._finishUploadNameCheck = null;
-        this.setState({ uploadNameCheck: null });
         resolve(proceed);
+        this.setState({ uploadNameCheck: null });
       };
 
       this._finishUploadNameCheck = finish;
 
       const check = async () => {
+        let isDialogShown = false;
+
         try {
           const result = await checkUploadNames(
             sources,
@@ -1801,30 +1805,27 @@ class FileExplorer extends Component {
             log.error(error, `_confirmUploadNames -> ${source}`);
           });
 
-          // cancelled, or the paste target changed
-          if (controller.signal.aborted) {
-            return;
+          if (
+            !controller.signal.aborted &&
+            (result.blocked.count > 0 || result.tooManyBytes.count > 0)
+          ) {
+            clearTimeout(showProgressTimer);
+            this.setState({ uploadNameCheck: { result } });
+            isDialogShown = true;
           }
-
-          if (result.blocked.count === 0 && result.tooManyBytes.count === 0) {
-            finish(true);
-
-            return;
-          }
-
-          clearTimeout(showProgressTimer);
-          this.setState({ uploadNameCheck: { result } });
-        } catch (error) {
-          // the check never stops an upload that would have worked
-          log.error(error, '_confirmUploadNames');
-
-          if (!controller.signal.aborted) {
+        } finally {
+          // unless a dialog now waits for the user, or the check was cancelled
+          // (whoever cancelled it has finished it), the upload goes ahead: the
+          // check never stops an upload that would have worked
+          if (!isDialogShown && !controller.signal.aborted) {
             finish(true);
           }
         }
       };
 
-      check();
+      check().catch((error) => {
+        log.error(error, '_confirmUploadNames');
+      });
     });
   };
 
