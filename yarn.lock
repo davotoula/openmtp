@@ -16,17 +16,17 @@
   resolved "https://registry.yarnpkg.com/@babel/compat-data/-/compat-data-7.29.17.tgz#07c7f29164002a95fc8143f2f83c16dfc5d363a0"
   integrity sha512-pC/HCNB1loXYCLB9S7FDieWKJiXH8LJTUGFvVAm+7hWUKBjL07EcvVITNH9KlXdS/TTSbChZHZCYx/yag6LbRw==
 
-"@babel/core@^7.29.20":
-  version "7.29.20"
-  resolved "https://registry.yarnpkg.com/@babel/core/-/core-7.29.20.tgz#6ff9a81e551a9d599b14a93620a65d8bf2a498b0"
-  integrity sha512-jtsdQMo4rwKb5Bejuwd/gcKTD5KXN+SlTb2mFLoF0zOaX6S7J6szGR7ikBN2ZTc/P7ThlJXl+hY0Ffwp07SE0A==
+"@babel/core@^7.29.21":
+  version "7.29.21"
+  resolved "https://registry.yarnpkg.com/@babel/core/-/core-7.29.21.tgz#b70255f0460ce04cddc94af95935db521d13c4be"
+  integrity sha512-WD4kaNmOSQGaxkOK22xRSuTBuiMmzUkyikrdDB7chb6WGJjhK+WGoKDWzZYMP7cq7/NLKLhRILEjkS04CgDSxg==
   dependencies:
     "@babel/code-frame" "^7.29.20"
-    "@babel/generator" "^7.29.20"
+    "@babel/generator" "^7.29.21"
     "@babel/helper-compilation-targets" "^7.29.17"
     "@babel/helper-module-transforms" "^7.29.20"
     "@babel/helpers" "^7.29.20"
-    "@babel/parser" "^7.29.20"
+    "@babel/parser" "^7.29.21"
     "@babel/template" "^7.29.17"
     "@babel/traverse" "^7.29.20"
     "@babel/types" "^7.29.20"
@@ -46,7 +46,7 @@
     eslint-visitor-keys "^2.1.0"
     semver "^6.3.1"
 
-"@babel/generator@^7.29.20":
+"@babel/generator@^7.29.20", "@babel/generator@^7.29.21":
   version "7.29.21"
   resolved "https://registry.yarnpkg.com/@babel/generator/-/generator-7.29.21.tgz#bb0eb8fcf0a0c326f3ea09d7d2716fe9c4526ded"
   integrity sha512-XTvECOgxeSxxAn7QIbxC9yVz/FfQ1V3OTu/KXvPMT3oueG3BOHToGVlvRRt2FYV+dXiecxQ5Cc+MbcbQ8QKaBw==
@@ -2792,10 +2792,10 @@ axe-core@^4.10.0:
   resolved "https://registry.yarnpkg.com/axe-core/-/axe-core-4.14.0.tgz#a9819d3932a8198fbe935d8cbd8afcdfecbcf31d"
   integrity sha512-9WTZxEjsZ7b13TH8JPmbV2z8CHbl80/2hm3XPEG4JgNdQLK81IBRXmSxHfMAOkSqQeRxT/0dwNDz2GOm3zzpcQ==
 
-axios@^1.22.0:
-  version "1.22.0"
-  resolved "https://registry.yarnpkg.com/axios/-/axios-1.22.0.tgz#eeeb6dac0acfb33ad66680b68ab443f7a9b47f47"
-  integrity sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==
+axios@^1.23.0:
+  version "1.23.0"
+  resolved "https://registry.yarnpkg.com/axios/-/axios-1.23.0.tgz#7050cdbeb0e85d68621cb315f5a7eda988df9c0b"
+  integrity sha512-S/cGPf+AbgUwF3JU0/oGMEcYCKIcO7srHhHN+Y72g1cP/3pk/S0a7jF8plEXjc+d4QxmTshmK3m7tvSYnEYuCQ==
   dependencies:
     follow-redirects "^1.16.2"
     form-data "^4.0.6"
@@ -3456,9 +3456,9 @@ core-js-compat@^3.48.0:
     browserslist "^4.29.3"
 
 core-js@^3:
-  version "3.51.0"
-  resolved "https://registry.yarnpkg.com/core-js/-/core-js-3.51.0.tgz#9a7b197159ab83173b50efbe0c4846bec94b3abb"
-  integrity sha512-7bDKx/5jm5MxzsXxc93g6Z2+4ZsuT/MddrfRmTDJNAkWsYWHU8EVNEsBiIEWnMAMCHMmRfUEjkuo3jeNBOIHRw==
+  version "3.52.0"
+  resolved "https://registry.yarnpkg.com/core-js/-/core-js-3.52.0.tgz#1a5141b7c683adc86c055e1f5a8c4bfd8192733b"
+  integrity sha512-mlIMGqd1XxzbdIJzEYnhj5V/z4ciyZ4V4xsw13z2ZINqviuET66XPGcqsUIWd4pcu7DIc9Ar/p9iwZV6PNDviA==
 
 core-util-is@~1.0.0:
   version "1.0.2"
@@ -6936,10 +6936,10 @@ mitt@^3.0.0:
   resolved "https://registry.yarnpkg.com/mitt/-/mitt-3.0.1.tgz#ea36cf0cc30403601ae074c8f77b7092cdab36d1"
   integrity sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==
 
-mixpanel-browser@^2.87.0:
-  version "2.87.0"
-  resolved "https://registry.yarnpkg.com/mixpanel-browser/-/mixpanel-browser-2.87.0.tgz#8d5e3aaa20862ce7bfaccd47a1954b3dda1b618f"
-  integrity sha512-F8xuu2wRQjIWkB4SQFrrnKJwIWkYDv/zIPxD+4IZdPRqdqJ8UiXi8kpggLMpp+VrA+NhCjiorSXst1HYf08t1w==
+mixpanel-browser@^2.88.0:
+  version "2.88.0"
+  resolved "https://registry.yarnpkg.com/mixpanel-browser/-/mixpanel-browser-2.88.0.tgz#4f7a0bd5cea33e5c25b0f9252ea35f560fe3bd03"
+  integrity sha512-yrqUgb7ekVM8Wn6lUx3KeW/rIlV8DiYswoDZCOQVOyhGDlUySvZJZ3rHSArX3PuGXWNr1qmLIsIiP9hCF+jnCA==
   dependencies:
     "@mixpanel/rrweb" "2.0.0-alpha.18.6"
     "@mixpanel/rrweb-plugin-console-record" "2.0.0-alpha.18.6"
@@ -7039,10 +7039,10 @@ nice-utils@^1.0.3:
   resolved "https://registry.yarnpkg.com/nice-utils/-/nice-utils-1.0.3.tgz#fe1705e4fe56dae33bde5258c64ee16cc9fdc652"
   integrity sha512-d2R2j4JPQf2dKLQapMuitX56LDFrqSekGb+g3SZ15pnyYEO2JfWSHrRdBEKXUO+AowcjZfzP1d7Ba/zeKUecBg==
 
-node-abi@^3.104.0, node-abi@^3.3.0, node-abi@^4.2.0:
-  version "3.104.0"
-  resolved "https://registry.yarnpkg.com/node-abi/-/node-abi-3.104.0.tgz#e90f75184a5cb7ebe2b22759a8686c60494a0885"
-  integrity sha512-J2lVAHTQ8v1J7hl2k1eX70d/Fm+HE1EyUes2dOew59JgBlAW6NB7DABI8kdrgRPehhepJd18p1ivekA8BF7AOg==
+node-abi@^3.107.0, node-abi@^3.3.0, node-abi@^4.2.0:
+  version "3.107.0"
+  resolved "https://registry.yarnpkg.com/node-abi/-/node-abi-3.107.0.tgz#12bc66ebd2dfd73f056a06b69e1e3ae5eff7b8ce"
+  integrity sha512-9rVZaxaRpY989jQiFYX0MApfv+WClSEQRf3iVk0fDCRmXLvhDhs8JxY0pW7YZZTkuTFeTpteCUAYWnx23w4IBA==
   dependencies:
     semver "^7.3.5"
 
@@ -10054,10 +10054,10 @@ webpack-sources@^3.8.0:
   resolved "https://registry.yarnpkg.com/webpack-sources/-/webpack-sources-3.8.1.tgz#7cf75ecf24983e53725398acdf6ddfe7fa89af81"
   integrity sha512-OjcooOB+EABwfODAWGMN+SU8RLET9q1maeasrRq1gHprkMwRV0N6xwEOrZsHyZPuNFBaY6StBn9TZUIOgXPHig==
 
-webpack@^5.114.0:
-  version "5.114.0"
-  resolved "https://registry.yarnpkg.com/webpack/-/webpack-5.114.0.tgz#f17d5ea9721e5df11725f00bd31c543f21712542"
-  integrity sha512-/fWEe5yZabAGtXE7JotwVt5X4x3pLs+RWhJspA3yStf1MrNWuh0VSPdUjPuhzBweyCXxitm1yl0aG9aiN68ZQw==
+webpack@^5.114.4:
+  version "5.114.4"
+  resolved "https://registry.yarnpkg.com/webpack/-/webpack-5.114.4.tgz#713d158dbc70e0bd4baa9fa1ccd1e344b546f863"
+  integrity sha512-GxrIRtYblZdYnP29h0N/WMG10+2E4vqrsEJV60VPKFitXF4xfUlFF4I9KZviOe1YzNHrIME4Q2N8tIfcCAWw4g==
   dependencies:
     "@types/estree" "^1.0.8"
     "@types/json-schema" "^7.0.15"
