@@ -30,11 +30,15 @@ class Confirm extends PureComponent {
       trigger,
       fullWidthDialog,
       maxWidthDialog,
+      btnNegativeText = 'No',
+      btnPositiveText = 'Yes',
+      focusNegativeBtn = false,
     } = this.props;
 
     return (
       <Dialog
-        onKeyPress={this._handleKeyPress}
+        // with the negative button focused, Enter presses that button instead
+        onKeyPress={focusNegativeBtn ? undefined : this._handleKeyPress}
         open={trigger}
         fullWidth={fullWidthDialog}
         maxWidth={maxWidthDialog}
@@ -48,18 +52,19 @@ class Confirm extends PureComponent {
         </DialogContent>
         <DialogActions>
           <Button
+            autoFocus={focusNegativeBtn}
             onClick={() => this._handleBtnClick({ confirm: false })}
             color="secondary"
             className={classNames(styles.btnNegative)}
           >
-            No
+            {btnNegativeText}
           </Button>
           <Button
             onClick={() => this._handleBtnClick({ confirm: true })}
             color="primary"
             className={classNames(styles.btnPositive)}
           >
-            Yes
+            {btnPositiveText}
           </Button>
         </DialogActions>
       </Dialog>

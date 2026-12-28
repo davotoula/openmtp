@@ -74,6 +74,7 @@ import { getMainWindowRendererProcess } from '../../../helpers/windowHelper';
 import { throwAlert } from '../../Alerts/actions';
 import { imgsrc } from '../../../utils/imgsrc';
 import FileExplorerBodyRender from './FileExplorerBodyRender';
+import UploadNameDialog from './UploadNameDialog';
 import { baseName, pathInfo, pathUp, sanitizePath } from '../../../utils/files';
 import {
   CONFLICT_ACTION,
@@ -92,6 +93,7 @@ import { EVENT_TYPE } from '../../../enums/events';
 import { fileExistsSync } from '../../../helpers/fileOps';
 import { getRemoteWindow } from '../../../helpers/remoteWindowHelpers';
 import { IpcEvents } from '../../../services/ipc-events/IpcEventType';
+import { checkUploadNames } from '../../../utils/uploadNames';
 
 const remote = getRemoteWindow();
 const { Menu, getCurrentWindow } = remote;
@@ -133,6 +135,18 @@ const formatAvgSpeed = ({ avgSpeed, mtpMode, fixedDecimals = false }) => {
     ? `${niceBytes(avgSpeed * 1000 * 1000, 2, fixedDecimals)}/s`
     : `${avgSpeed.toFixed(2)} MB/s`;
 };
+
+// a name check that finishes sooner than this shows no progress dialog
+const UPLOAD_NAME_CHECK_DIALOG_DELAY = 350;
+
+// a paste waiting on the name check is dropped when any of these change
+const hasPasteTargetChanged = (prev, next) =>
+  prev.fileTransferClipboard !== next.fileTransferClipboard ||
+  prev.currentBrowsePath[prev.deviceType] !==
+    next.currentBrowsePath[next.deviceType] ||
+  prev.storageId !== next.storageId ||
+  prev.mtpMode !== next.mtpMode ||
+  prev.mtpDevice.isAvailable !== next.mtpDevice.isAvailable;
 
 const buildCompletedStats = ({
   filesTransferred,
@@ -193,6 +207,8 @@ class FileExplorer extends Component {
         },
       },
       directoryGeneratedTime: Date.now(),
+      // null, or { result } once a paste waiting on the name check shows a dialog
+      uploadNameCheck: null,
     };
 
     this.state = {
@@ -212,6 +228,9 @@ class FileExplorer extends Component {
       attempts: 0,
       lastAttempted: Date.now(),
     };
+
+    // ends the pending name check, see _confirmUploadNames
+    this._finishUploadNameCheck = null;
   }
 
   componentDidMount() {
@@ -258,8 +277,19 @@ class FileExplorer extends Component {
     }
   }
 
+  componentDidUpdate(prevProps) {
+    if (
+      this._finishUploadNameCheck &&
+      hasPasteTargetChanged(prevProps, this.props)
+    ) {
+      this._finishUploadNameCheck(false);
+    }
+  }
+
   componentWillUnmount() {
     const { actionCreatedDisposeMtp, deviceType } = this.props;
+
+    this._finishUploadNameCheck?.(false);
 
     this.mainWindowRendererProcess.webContents.removeListener(
       'fileExplorerToolbarActionCommunication',
@@ -1690,6 +1720,11 @@ class FileExplorer extends Component {
       actionCreateThrowError,
     } = this.props;
 
+    // a paste is already waiting on the name check
+    if (this._finishUploadNameCheck) {
+      return null;
+    }
+
     const { queue } = fileTransferClipboard;
     const destinationFolder = currentBrowsePath[deviceType];
     let invalidFileNameFlag = false;
@@ -1719,7 +1754,83 @@ class FileExplorer extends Component {
       return null;
     }
 
+    if (
+      deviceType === DEVICE_TYPE.mtp &&
+      !(await this._confirmUploadNames(queue))
+    ) {
+      return null;
+    }
+
     await this._handleTransferWithConflicts(sourceDestMap);
+  };
+
+  /**
+   * Resolves true when the upload of `sources` may go ahead: no name is too
+   * long, the user chose Upload Anyway, or the check itself failed. Resolves
+   * false on Cancel, on a blocked name, or when the paste target changed
+   * meanwhile (componentDidUpdate). Makes no device call.
+   */
+  _confirmUploadNames = (sources) => {
+    const { mtpMode } = this.props;
+    const controller = new AbortController();
+
+    return new Promise((resolve) => {
+      const showProgressTimer = setTimeout(() => {
+        this.setState({ uploadNameCheck: { result: null } });
+      }, UPLOAD_NAME_CHECK_DIALOG_DELAY);
+
+      // clears the pending check and settles the paste before anything that
+      // could throw, so a failure here cannot leave later pastes ignored
+      const finish = (proceed) => {
+        this._finishUploadNameCheck = null;
+        clearTimeout(showProgressTimer);
+        controller.abort();
+        resolve(proceed);
+        this.setState({ uploadNameCheck: null });
+      };
+
+      this._finishUploadNameCheck = finish;
+
+      const check = async () => {
+        const result = await checkUploadNames(
+          sources,
+          mtpMode,
+          controller.signal
+        );
+
+        result.errors.forEach(({ source, error }) => {
+          log.error(error, `_confirmUploadNames -> ${source}`);
+        });
+
+        // cancelled, or the paste target changed
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        if (result.blocked.count === 0 && result.tooManyBytes.count === 0) {
+          finish(true);
+
+          return;
+        }
+
+        clearTimeout(showProgressTimer);
+        this.setState({ uploadNameCheck: { result } });
+      };
+
+      check().catch((error) => {
+        // the check never stops an upload that would have worked; finish
+        // first, so a throw from log.error cannot leave the paste pending
+        if (!controller.signal.aborted) {
+          finish(true);
+        }
+
+        log.error(error, '_confirmUploadNames');
+      });
+    });
+  };
+
+  _handleUploadNameDialogClose = (proceed) => {
+    this._finishUploadNameCheck?.(proceed);
   };
 
   _handleTransferWithConflicts = async (sourceDestMap) => {
@@ -2509,7 +2620,12 @@ class FileExplorer extends Component {
       isStatusBarEnabled,
       fileTransferClipboard,
     } = this.props;
-    const { toggleDialog, conflictDialog, directoryGeneratedTime } = this.state;
+    const {
+      toggleDialog,
+      conflictDialog,
+      directoryGeneratedTime,
+      uploadNameCheck,
+    } = this.state;
     const { rename, newFolder } = toggleDialog;
     const togglePasteDialog =
       deviceType === DEVICE_TYPE.mtp && fileTransferProgess.toggle;
@@ -2582,6 +2698,12 @@ class FileExplorer extends Component {
           destDate={conflictDialog.destDate}
           onAction={this._handleConflictDialogAction}
         />
+        {uploadNameCheck && (
+          <UploadNameDialog
+            result={uploadNameCheck.result}
+            onClose={this._handleUploadNameDialogClose}
+          />
+        )}
         <FileExplorerBodyRender
           deviceType={deviceType}
           fileExplorerListingType={fileExplorerListingType}
