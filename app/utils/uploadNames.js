@@ -1,5 +1,5 @@
-import { promises as fs } from 'fs';
-import { basename, dirname, join, relative } from 'path';
+import { promises as fs } from 'node:fs';
+import { basename, dirname, join, relative } from 'node:path';
 import { MTP_MODE } from '../enums';
 
 // ext4 and f2fs, the filesystems of Android internal storage, cap a name at

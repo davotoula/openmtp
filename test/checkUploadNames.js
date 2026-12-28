@@ -1,8 +1,8 @@
 // Run with: NODE_ENV=test node -r @babel/register test/checkUploadNames.js
-import { strict as assert } from 'assert';
-import { promises as fs } from 'fs';
-import { tmpdir } from 'os';
-import { join } from 'path';
+import { strict as assert } from 'node:assert';
+import { promises as fs } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { MTP_MODE } from '../app/enums';
 import {
   MAX_NAME_EXAMPLES,
