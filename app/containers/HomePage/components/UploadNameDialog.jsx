@@ -76,7 +76,7 @@ class UploadNameDialog extends PureComponent {
           bodyText={
             <DialogContentText>
               {this._renderBody(
-                `In Kalam mode a file or folder name can have at most ${KALAM_MAX_NAME_CHARACTERS} characters, extension included. Nothing was uploaded. Shorten these names and try again:`,
+                `A file or folder name can have at most ${KALAM_MAX_NAME_CHARACTERS} characters, extension included. Nothing was uploaded. Shorten these names and try again:`,
                 result.blocked
               )}
             </DialogContentText>
